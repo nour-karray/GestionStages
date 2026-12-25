@@ -1,5 +1,6 @@
 package tn.iit.gestionstages.rest;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -35,6 +36,8 @@ public class MonEspaceRestController {
     private final ReunionService reunionService;
     private final ObservationService observationService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public MonEspaceRestController(StageService stageService, EtudiantService etudiantService,
                                    ReunionService reunionService, ObservationService observationService) {
         this.stageService = stageService;

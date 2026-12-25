@@ -4,10 +4,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +21,7 @@ import tn.iit.gestionstages.model.Reunion;
 import tn.iit.gestionstages.model.Stage;
 import tn.iit.gestionstages.model.TypeStage;
 import tn.iit.gestionstages.model.Utilisateur;
-import tn.iit.gestionstages.repository.UtilisateurRepository;
+import tn.iit.gestionstages.service.AuthentificationService;
 import tn.iit.gestionstages.service.AvancementService;
 import tn.iit.gestionstages.service.EnseignantService;
 import tn.iit.gestionstages.service.EntrepriseService;
@@ -47,8 +47,7 @@ public class DonneesDemo implements CommandLineRunner {
     private static final String MOT_DE_PASSE_PROVISOIRE = "provisoire-demo";
     private static final String EMAIL_ADMIN = "admin@gmail.com";
 
-    private final UtilisateurRepository utilisateurRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final AuthentificationService authentificationService;
     private final EtudiantService etudiantService;
     private final EnseignantService enseignantService;
     private final EntrepriseService entrepriseService;
@@ -59,13 +58,14 @@ public class DonneesDemo implements CommandLineRunner {
     private final LivrableService livrableService;
     private final ObservationService observationService;
 
-    public DonneesDemo(UtilisateurRepository utilisateurRepository, PasswordEncoder passwordEncoder,
+    // Injection de dépendance par constructeur
+    @Autowired
+    public DonneesDemo(AuthentificationService authentificationService,
                        EtudiantService etudiantService, EnseignantService enseignantService,
                        EntrepriseService entrepriseService, StageService stageService, EtapeService etapeService,
                        ReunionService reunionService, AvancementService avancementService,
                        LivrableService livrableService, ObservationService observationService) {
-        this.utilisateurRepository = utilisateurRepository;
-        this.passwordEncoder = passwordEncoder;
+        this.authentificationService = authentificationService;
         this.etudiantService = etudiantService;
         this.enseignantService = enseignantService;
         this.entrepriseService = entrepriseService;
@@ -81,7 +81,7 @@ public class DonneesDemo implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (utilisateurRepository.existsByEmailIgnoreCase(EMAIL_ADMIN)) {
+        if (authentificationService.emailExiste(EMAIL_ADMIN)) {
             return;
         }
         Enseignant ahmed = enseignantService.ajouterEnseignant(new Enseignant("Trabelsi", "Ahmed",
@@ -95,8 +95,7 @@ public class DonneesDemo implements CommandLineRunner {
         Etudiant youssef = etudiantService.ajouterEtudiant(new Etudiant("Jaziri", "Youssef",
                 "youssef.jaziri@demo.tn", MOT_DE_PASSE_PROVISOIRE, "RT2026-014", "Réseaux et télécoms", "2e année", null));
         for (Utilisateur compte : List.of(ahmed, leila, sami, ines, youssef)) {
-            compte.setMotDePasse(passwordEncoder.encode(MOT_DE_PASSE));
-            utilisateurRepository.save(compte);
+            authentificationService.definirMotDePasse(compte.getId(), MOT_DE_PASSE);
         }
         Entreprise nova = entrepriseService.ajouterEntreprise(new Entreprise("Nova Logiciels (fictive)",
                 "Route de Tunis, Sfax", "contact@nova.example", null, "Édition de logiciels"));
@@ -144,8 +143,8 @@ public class DonneesDemo implements CommandLineRunner {
         stageService.ajouterStage(new Stage("Supervision d'un réseau local", null,
                 debut.plusDays(45), fin, TypeStage.PERFECTIONNEMENT, null, null), youssef.getId(), medina.getId());
 
-        utilisateurRepository.save(new Administrateur("Karim", "Salma", EMAIL_ADMIN,
-                passwordEncoder.encode(MOT_DE_PASSE), "Responsable des stages"));
+        authentificationService.creerAdministrateur(new Administrateur("Karim", "Salma", EMAIL_ADMIN,
+                MOT_DE_PASSE, "Responsable des stages"));
     }
 
     private Etape ajouterEtape(Stage stage, Enseignant encadrant, String titre, String description,

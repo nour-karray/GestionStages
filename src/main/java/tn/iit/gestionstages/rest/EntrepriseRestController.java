@@ -4,6 +4,7 @@ import java.net.URI;
 
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,6 +37,8 @@ public class EntrepriseRestController {
 
     private final EntrepriseService entrepriseService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public EntrepriseRestController(EntrepriseService entrepriseService) {
         this.entrepriseService = entrepriseService;
     }

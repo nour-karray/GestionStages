@@ -10,7 +10,7 @@
 | `service` | `AuthentificationService` (connexion), ajouté car aucun service ne la couvrait |
 | `config` | `WebConfig`, `InitialisationAdmin`, `DonneesDemo` (profil `demo`) |
 | `frontend` | Interface CSR en React + Vite |
-| `ApiRestTest` | 15 tests de l'API, du contrôleur à la base H2 |
+| `ApiRestTest` | 16 tests de l'API, du contrôleur à la base H2 |
 
 ## Essayer
 
@@ -50,6 +50,23 @@ le compte administrateur est alors créé, et il crée les autres comptes depuis
   avec le stage.
 - **Affichage sûr.** React insère les données comme texte ; `dangerouslySetInnerHTML` n'est pas utilisé.
 
+## Lien avec le cours
+
+| Cours | Notion | Où la voir dans cette partie |
+|---|---|---|
+| 01 Maven | Arborescence standard, `mvn clean test` | `src/main/java`, `src/main/resources`, `src/test/java` |
+| 02 Spring | Spring MVC et support REST, starters | Paquetage `rest`, `spring-boot-starter-web` (JSON avec Jackson) |
+| 03 IoC | Injection par constructeur avec `@Autowired` | Tous les contrôleurs, `SessionInterceptor` |
+| 03 IoC | Stéréotypes `@RestController`, `@Service`, `@Component` | `rest`, `AuthentificationServiceImpl`, `SessionInterceptor` |
+| 03 IoC | `@Configuration`, sous-paquetages de la classe principale | `WebConfig` ; aucun `@ComponentScan` nécessaire |
+| 04 Architectures | Multi-couches : contrôleurs, services, repositories | `rest` appelle les interfaces de `service`, jamais un repository |
+| 04 Architectures | Logique métier séparée de la présentation | Contrôleurs et React n'appliquent aucune règle : le service décide |
+| 04 Architectures | CBA (React) | `frontend/src/composants` et `pages` |
+| 05 Persistance | Repository Spring Data, `@Transactional` | `AuthentificationServiceImpl` avec `UtilisateurRepository` |
+
+Les cours fournis citent REST sans le détailler : DTO, codes HTTP et gestion des erreurs suivent les usages de
+Spring MVC. Les DTO sont des `record` Java : des classes immuables dont le constructeur et les accesseurs sont générés.
+
 ## Organisation de `frontend/src`
 
 | Dossier | Rôle |
@@ -75,8 +92,8 @@ A = administrateur, P = enseignant, E = étudiant. Les listes acceptent `page` e
 | Idem `/api/entreprises` (sans désactivation) | A | Filtres `mc`, `secteur` |
 | GET, POST `/api/stages` | A | Lister (`mc` et `critere`, `statut`, `type`, `sansEncadrant`), créer |
 | PUT `/api/stages/{id}` | A | Modifier |
-| PUT `/api/stages/{id}/encadrant` | A | Affecter ou remplacer l'encadrant |
-| PATCH `/api/stages/{id}/statut` | A | Démarrer, terminer, annuler |
+| POST `/api/stages/{id}/encadrant` ; PUT | A | Affecter l'encadrant ; le remplacer |
+| POST `/api/stages/{id}/demarrage`, `/fin`, `/annulation` | A | Démarrer, terminer, annuler |
 | GET `/api/stages/{id}`, GET `/api/stages/{id}/progression` | A P E | Détail, pourcentages |
 | GET `/api/moi/stages` | P E | Mes stages (`statut`) |
 | GET `/api/moi/etudiants`, `/api/moi/reunions`, `/api/moi/observations` | P | Données de l'enseignant |

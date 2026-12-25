@@ -24,7 +24,6 @@ securite ..> model
 securite ..> exception
 config ..> securite
 config ..> service
-config ..> repository
 config ..> model
 impl ..|> service
 impl ..> repository

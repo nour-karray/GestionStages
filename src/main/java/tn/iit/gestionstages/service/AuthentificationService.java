@@ -1,5 +1,6 @@
 package tn.iit.gestionstages.service;
 
+import tn.iit.gestionstages.model.Administrateur;
 import tn.iit.gestionstages.model.Utilisateur;
 
 /**
@@ -11,4 +12,14 @@ public interface AuthentificationService {
     Utilisateur authentifier(String email, String motDePasse);
 
     boolean estActif(Long utilisateurId);
+
+    // ===== Initialisation au démarrage (aucun écran ne crée d'administrateur) =====
+
+    boolean emailExiste(String email);
+
+    // Le mot de passe reçu en clair est haché avant l'enregistrement
+    Administrateur creerAdministrateur(Administrateur administrateur);
+
+    // Remplace le mot de passe d'un compte sans contrôle de longueur : réservé aux comptes de démonstration
+    void definirMotDePasse(Long utilisateurId, String motDePasse);
 }

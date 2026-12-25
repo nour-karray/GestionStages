@@ -4,6 +4,7 @@ import java.net.URI;
 
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,6 +38,8 @@ public class EnseignantRestController {
 
     private final EnseignantService enseignantService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public EnseignantRestController(EnseignantService enseignantService) {
         this.enseignantService = enseignantService;
     }

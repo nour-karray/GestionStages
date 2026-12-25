@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,6 +28,8 @@ public class AuthRestController {
 
     private final AuthentificationService authentificationService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public AuthRestController(AuthentificationService authentificationService) {
         this.authentificationService = authentificationService;
     }

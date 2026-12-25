@@ -182,10 +182,10 @@ class ApiRestTest {
         MockHttpSession enseignant = connecter(emailEnseignant("p"));
 
         // Démarrage refusé sans encadrant, accepté après l'affectation
-        changerStatut(stage, "EN_COURS").andExpect(status().isUnprocessableEntity());
-        mvc.perform(json(put("/api/stages/" + stage + "/encadrant"), "{\"enseignantId\":" + enseignantId + "}").session(admin))
+        action("/api/stages/" + stage + "/demarrage", admin).andExpect(status().isUnprocessableEntity());
+        mvc.perform(json(post("/api/stages/" + stage + "/encadrant"), "{\"enseignantId\":" + enseignantId + "}").session(admin))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.enseignant.id").value(enseignantId));
-        changerStatut(stage, "EN_COURS").andExpect(status().isOk()).andExpect(jsonPath("$.statut").value("EN_COURS"));
+        action("/api/stages/" + stage + "/demarrage", admin).andExpect(status().isOk()).andExpect(jsonPath("$.statut").value("EN_COURS"));
         mvc.perform(get("/api/moi/etudiants").session(enseignant)).andExpect(jsonPath("$.contenu[0].id").value(etudiantId));
 
         // L'encadrant ajoute une étape, l'étudiant la soumet, une correction est demandée puis l'étape est validée
@@ -227,15 +227,34 @@ class ApiRestTest {
                 "{\"objet\":\"Point\",\"dateHeure\":\"" + dans7Jours + "\"}").session(enseignant))
                 .andExpect(status().isCreated()));
         mvc.perform(get("/api/moi/reunions").session(enseignant)).andExpect(jsonPath("$.contenu[0].id").value(reunion));
-        changerStatut(stage, "TERMINE").andExpect(status().isOk());
+        action("/api/stages/" + stage + "/fin", admin).andExpect(status().isOk());
         mvc.perform(get("/api/reunions/" + reunion).session(etudiant)).andExpect(jsonPath("$.statut").value("ANNULEE"));
+    }
+
+    @Test
+    void remplaceLEncadrantPuisAnnuleLeStage() throws Exception {
+        int stage = creerStage(creerEtudiant("a"), creerEntreprise());
+        String premier = "{\"enseignantId\":" + creerEnseignant("p") + "}";
+        int secondId = creerEnseignant("q");
+        String second = "{\"enseignantId\":" + secondId + "}";
+
+        // Remplacer n'est possible qu'après une première affectation, et affecter ne remplace pas
+        mvc.perform(json(put("/api/stages/" + stage + "/encadrant"), second).session(admin))
+                .andExpect(status().isUnprocessableEntity());
+        mvc.perform(json(post("/api/stages/" + stage + "/encadrant"), premier).session(admin)).andExpect(status().isOk());
+        mvc.perform(json(post("/api/stages/" + stage + "/encadrant"), second).session(admin))
+                .andExpect(status().isUnprocessableEntity());
+        mvc.perform(json(put("/api/stages/" + stage + "/encadrant"), second).session(admin))
+                .andExpect(jsonPath("$.enseignant.id").value(secondId));
+        action("/api/stages/" + stage + "/annulation", admin).andExpect(jsonPath("$.statut").value("ANNULE"));
+        action("/api/stages/" + stage + "/demarrage", admin).andExpect(status().isUnprocessableEntity());
     }
 
     @Test
     void enregistreLeCompteRenduDUneReunion() throws Exception {
         int stage = creerStage(creerEtudiant("a"), creerEntreprise());
         int enseignantId = creerEnseignant("p");
-        mvc.perform(json(put("/api/stages/" + stage + "/encadrant"), "{\"enseignantId\":" + enseignantId + "}")
+        mvc.perform(json(post("/api/stages/" + stage + "/encadrant"), "{\"enseignantId\":" + enseignantId + "}")
                 .session(admin)).andExpect(status().isOk());
         MockHttpSession enseignant = connecter(emailEnseignant("p"));
         int reunion = id(mvc.perform(json(post("/api/stages/" + stage + "/reunions"),
@@ -285,10 +304,6 @@ class ApiRestTest {
 
     private ResultActions action(String adresse, MockHttpSession session) throws Exception {
         return mvc.perform(post(adresse).session(session));
-    }
-
-    private ResultActions changerStatut(int stage, String statut) throws Exception {
-        return mvc.perform(json(patch("/api/stages/" + stage + "/statut"), "{\"statut\":\"" + statut + "\"}").session(admin));
     }
 
     private MockHttpSession connecter(String email) throws Exception {

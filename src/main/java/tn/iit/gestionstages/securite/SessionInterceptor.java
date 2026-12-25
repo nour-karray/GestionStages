@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
@@ -24,6 +25,8 @@ public class SessionInterceptor implements HandlerInterceptor {
 
     private final AuthentificationService authentificationService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public SessionInterceptor(AuthentificationService authentificationService) {
         this.authentificationService = authentificationService;
     }

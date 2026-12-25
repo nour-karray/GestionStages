@@ -4,6 +4,7 @@ import java.net.URI;
 
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +38,8 @@ public class EtapeRestController {
 
     private final EtapeService etapeService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public EtapeRestController(EtapeService etapeService) {
         this.etapeService = etapeService;
     }

@@ -3,6 +3,7 @@ package tn.iit.gestionstages.rest;
 import java.util.EnumMap;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,6 +25,8 @@ public class StatistiqueRestController {
 
     private final StatistiqueService statistiqueService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public StatistiqueRestController(StatistiqueService statistiqueService) {
         this.statistiqueService = statistiqueService;
     }

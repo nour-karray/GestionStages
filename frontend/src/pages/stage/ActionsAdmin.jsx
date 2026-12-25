@@ -6,8 +6,16 @@ import { champsAffectation, champsStage } from '../champsStage.js';
 export default function ActionsAdmin({ stage, recharger }) {
     const adresse = `/stages/${stage.id}`;
 
-    async function changerStatut(statut) {
-        await api.patch(adresse + '/statut', { statut });
+    // Change le statut du stage : demarrage, fin ou annulation
+    async function changerStatut(transition) {
+        await api.post(`${adresse}/${transition}`);
+        await recharger();
+    }
+
+    // POST pour une première affectation, PUT pour remplacer l'encadrant
+    async function affecter(donnees) {
+        const envoyer = stage.enseignant ? api.put : api.post;
+        await envoyer(adresse + '/encadrant', donnees);
         await recharger();
     }
 
@@ -21,24 +29,24 @@ export default function ActionsAdmin({ stage, recharger }) {
             <BoutonFormulaire titre="Affecter un encadrant" champs={() => champsAffectation(stage)}
                               libelleAction="Affecter" succes="Encadrant affecté" Icone={UserPlus}
                               classe={stage.enseignant ? '' : 'principal'}
-                              envoyer={async (donnees) => { await api.put(adresse + '/encadrant', donnees); await recharger(); }}>
+                              envoyer={affecter}>
                 {stage.enseignant ? 'Changer l\'encadrant' : 'Affecter un encadrant'}
             </BoutonFormulaire>
             {stage.statut === 'EN_ATTENTE' && stage.enseignant && (
-                <BoutonAction classe="principal" succes="Stage démarré" Icone={Play} action={() => changerStatut('EN_COURS')}>
+                <BoutonAction classe="principal" succes="Stage démarré" Icone={Play} action={() => changerStatut('demarrage')}>
                     Démarrer
                 </BoutonAction>
             )}
             {stage.statut === 'EN_COURS' && (
                 <BoutonConfirmation titre="Terminer ce stage ?" libelleAction="Terminer" succes="Stage terminé" Icone={Flag}
                                     texte="Le stage ne sera plus modifiable et ses réunions planifiées seront annulées."
-                                    action={() => changerStatut('TERMINE')}>
+                                    action={() => changerStatut('fin')}>
                     Terminer
                 </BoutonConfirmation>
             )}
             <BoutonConfirmation titre="Annuler ce stage ?" libelleAction="Annuler le stage" succes="Stage annulé" Icone={Ban}
                                 texte="Le stage ne sera plus modifiable. Son historique est conservé." classe="danger"
-                                action={() => changerStatut('ANNULE')}>
+                                action={() => changerStatut('annulation')}>
                 Annuler le stage
             </BoutonConfirmation>
         </>

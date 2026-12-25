@@ -4,6 +4,7 @@ import java.net.URI;
 
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,8 @@ public class ReunionRestController {
 
     private final ReunionService reunionService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public ReunionRestController(ReunionService reunionService) {
         this.reunionService = reunionService;
     }

@@ -4,10 +4,10 @@ import java.net.URI;
 
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -22,8 +22,6 @@ import tn.iit.gestionstages.dto.PageDto;
 import tn.iit.gestionstages.dto.ProgressionDto;
 import tn.iit.gestionstages.dto.StageDto;
 import tn.iit.gestionstages.dto.StageRequete;
-import tn.iit.gestionstages.dto.StatutStageRequete;
-import tn.iit.gestionstages.exception.RegleMetierException;
 import tn.iit.gestionstages.model.Stage;
 import tn.iit.gestionstages.model.StatutStage;
 import tn.iit.gestionstages.model.TypeStage;
@@ -46,6 +44,8 @@ public class StageRestController {
     private final EtapeService etapeService;
     private final AvancementService avancementService;
 
+    // Injection de dépendance par constructeur
+    @Autowired
     public StageRestController(StageService stageService, EtapeService etapeService,
                                AvancementService avancementService) {
         this.stageService = stageService;
@@ -114,27 +114,38 @@ public class StageRestController {
         return StageDto.depuis(stageService.modifierStage(id, requete.versEntite(), requete.entrepriseId()));
     }
 
-    // Première affectation ou remplacement de l'encadrant, selon l'état actuel du stage
-    @PutMapping("/{id}/encadrant")
+    // Première affectation d'un encadrant
+    @PostMapping("/{id}/encadrant")
     @RolesAutorises(Role.ADMINISTRATEUR)
     public StageDto affecterEncadrant(@PathVariable Long id, @Valid @RequestBody AffectationRequete requete) {
-        Stage stage = stageService.consulterStage(id);
-        if (stage.getEnseignant() == null) {
-            return StageDto.depuis(stageService.affecterEnseignant(id, requete.enseignantId()));
-        }
+        return StageDto.depuis(stageService.affecterEnseignant(id, requete.enseignantId()));
+    }
+
+    // Remplacement de l'encadrant actuel
+    @PutMapping("/{id}/encadrant")
+    @RolesAutorises(Role.ADMINISTRATEUR)
+    public StageDto reaffecterEncadrant(@PathVariable Long id, @Valid @RequestBody AffectationRequete requete) {
         return StageDto.depuis(stageService.reaffecterEnseignant(id, requete.enseignantId()));
     }
 
-    // Démarrer, terminer ou annuler : le service vérifie que la transition est permise
-    @PatchMapping("/{id}/statut")
+    // EN_ATTENTE vers EN_COURS
+    @PostMapping("/{id}/demarrage")
     @RolesAutorises(Role.ADMINISTRATEUR)
-    public StageDto changerStatut(@PathVariable Long id, @Valid @RequestBody StatutStageRequete requete) {
-        Stage stage = switch (requete.statut()) {
-            case EN_COURS -> stageService.demarrerStage(id);
-            case TERMINE -> stageService.terminerStage(id);
-            case ANNULE -> stageService.annulerStage(id);
-            case EN_ATTENTE -> throw new RegleMetierException("Un stage ne peut pas revenir en attente");
-        };
-        return StageDto.depuis(stage);
+    public StageDto demarrer(@PathVariable Long id) {
+        return StageDto.depuis(stageService.demarrerStage(id));
+    }
+
+    // EN_COURS vers TERMINE
+    @PostMapping("/{id}/fin")
+    @RolesAutorises(Role.ADMINISTRATEUR)
+    public StageDto terminer(@PathVariable Long id) {
+        return StageDto.depuis(stageService.terminerStage(id));
+    }
+
+    // EN_ATTENTE ou EN_COURS vers ANNULE
+    @PostMapping("/{id}/annulation")
+    @RolesAutorises(Role.ADMINISTRATEUR)
+    public StageDto annuler(@PathVariable Long id) {
+        return StageDto.depuis(stageService.annulerStage(id));
     }
 }
