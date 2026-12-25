@@ -15,11 +15,12 @@
 ## Essayer
 
 Avec Docker, dans `.env`, ajouter `SPRING_PROFILES_ACTIVE=demo`, puis `docker compose up --build`.
-En local, avec MySQL démarré :
+En local, avec MySQL démarré (adapter le port : il figure sous `[mysqld]` dans `my.ini`) :
 
 ```powershell
 npm --prefix frontend ci
 npm --prefix frontend run build
+$env:DB_URL = "jdbc:mysql://localhost:3308/gestion_stages?createDatabaseIfNotExist=true&serverTimezone=Africa%2FTunis"
 $env:SPRING_PROFILES_ACTIVE = "demo"
 mvn spring-boot:run
 ```
@@ -142,4 +143,38 @@ Format unique `ErreurDto` : `date`, `statut`, `erreur`, `message`, `chemin`, `ch
 - Les livrables sont des liens ou des descriptions : aucun fichier n'est envoyé au serveur.
 - Pas de blocage après plusieurs échecs de connexion. En production, HTTPS est nécessaire.
 
-Diagrammes : [paquetages](diagramme-paquetages-rest.puml), [séquence CSR](diagramme-sequence-csr.puml).
+## Diagrammes UML et commentaires
+
+Les sources PlantUML sont dans `docs/`, les images dans `docs/images/`.
+
+### Paquetages
+
+![Paquetages](images/diagramme-paquetages-rest.png)
+
+Le diagramme montre les paquetages et le sens de leurs dépendances. Le navigateur ne parle qu'à `rest`, qui appelle
+les interfaces de `service` ; seul `service.impl` connaît `repository`. Ce découpage multi-couches permet de changer
+l'interface ou la persistance sans toucher au reste.
+
+### Classes de la couche REST
+
+![Classes REST](images/diagramme-classes-rest.png)
+
+Il y a un contrôleur par ressource, relié à l'interface de son service et non à son implémentation : le couplage
+reste faible et Spring injecte l'implémentation. `MonEspaceRestController` regroupe les données de l'utilisateur
+connecté. `SessionInterceptor` contrôle la session et le rôle au même endroit, au lieu de répéter ce contrôle partout.
+
+### DTO
+
+![DTO](images/diagramme-dto.png)
+
+Les DTO de sortie et d'entrée sont séparés : un client ne peut pas envoyer un champ réservé au serveur (statut,
+identifiant, compte actif) et le mot de passe n'est jamais renvoyé. `ReferenceDto` remplace les entités liées par un
+identifiant et un libellé, ce qui évite les boucles JSON.
+
+### Séquence du scénario CSR
+
+![Séquence CSR](images/diagramme-sequence-csr.png)
+
+L'enseignant valide une étape. La page n'est pas rechargée : React envoie la requête, relit le stage puis met à jour
+l'écran. Le contrôle du rôle (intercepteur) et celui du lien avec le stage (service) sont distincts, car le second
+dépend des données.
