@@ -22,8 +22,8 @@ $env:SPRING_PROFILES_ACTIVE = "demo"
 mvn spring-boot:run
 ```
 
-Interface : http://localhost:8080/app. Comptes fictifs, mot de passe `Demo2026!` :
-`admin@demo.tn`, `ahmed.trabelsi@demo.tn` (enseignant), `sami.benali@demo.tn` (étudiant).
+Interface : http://localhost:8080/app. Comptes fictifs, mot de passe `0000` :
+`admin@gmail.com`, `enseignant@gmail.com` (enseignant), `etudiant@gmail.com` (étudiant).
 
 Sans le profil `demo`, définir `ADMIN_EMAIL` et `ADMIN_PASSWORD` avant le premier démarrage :
 le compte administrateur est alors créé, et il crée les autres comptes depuis l'interface.

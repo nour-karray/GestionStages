@@ -2,6 +2,7 @@ package tn.iit.gestionstages.config;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -19,6 +20,7 @@ import tn.iit.gestionstages.model.Livrable;
 import tn.iit.gestionstages.model.Reunion;
 import tn.iit.gestionstages.model.Stage;
 import tn.iit.gestionstages.model.TypeStage;
+import tn.iit.gestionstages.model.Utilisateur;
 import tn.iit.gestionstages.repository.UtilisateurRepository;
 import tn.iit.gestionstages.service.AvancementService;
 import tn.iit.gestionstages.service.EnseignantService;
@@ -40,8 +42,10 @@ import tn.iit.gestionstages.service.StageService;
 public class DonneesDemo implements CommandLineRunner {
 
     // Mot de passe commun aux comptes fictifs, à ne jamais utiliser hors démonstration
-    private static final String MOT_DE_PASSE = "Demo2026!";
-    private static final String EMAIL_ADMIN = "admin@demo.tn";
+    private static final String MOT_DE_PASSE = "0000";
+    // Les services exigent 8 caractères : ce mot de passe provisoire est remplacé juste après la création
+    private static final String MOT_DE_PASSE_PROVISOIRE = "provisoire-demo";
+    private static final String EMAIL_ADMIN = "admin@gmail.com";
 
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
@@ -81,15 +85,19 @@ public class DonneesDemo implements CommandLineRunner {
             return;
         }
         Enseignant ahmed = enseignantService.ajouterEnseignant(new Enseignant("Trabelsi", "Ahmed",
-                "ahmed.trabelsi@demo.tn", MOT_DE_PASSE, "Maître assistant", "Informatique", null));
+                "enseignant@gmail.com", MOT_DE_PASSE_PROVISOIRE, "Maître assistant", "Informatique", null));
         Enseignant leila = enseignantService.ajouterEnseignant(new Enseignant("Mansour", "Leila",
-                "leila.mansour@demo.tn", MOT_DE_PASSE, "Professeur", "Réseaux", null));
+                "leila.mansour@demo.tn", MOT_DE_PASSE_PROVISOIRE, "Professeur", "Réseaux", null));
         Etudiant sami = etudiantService.ajouterEtudiant(new Etudiant("Ben Ali", "Sami",
-                "sami.benali@demo.tn", MOT_DE_PASSE, "GL2026-001", "Génie logiciel", "3e année", null));
+                "etudiant@gmail.com", MOT_DE_PASSE_PROVISOIRE, "GL2026-001", "Génie logiciel", "3e année", null));
         Etudiant ines = etudiantService.ajouterEtudiant(new Etudiant("Gharbi", "Ines",
-                "ines.gharbi@demo.tn", MOT_DE_PASSE, "GL2026-002", "Génie logiciel", "3e année", null));
+                "ines.gharbi@demo.tn", MOT_DE_PASSE_PROVISOIRE, "GL2026-002", "Génie logiciel", "3e année", null));
         Etudiant youssef = etudiantService.ajouterEtudiant(new Etudiant("Jaziri", "Youssef",
-                "youssef.jaziri@demo.tn", MOT_DE_PASSE, "RT2026-014", "Réseaux et télécoms", "2e année", null));
+                "youssef.jaziri@demo.tn", MOT_DE_PASSE_PROVISOIRE, "RT2026-014", "Réseaux et télécoms", "2e année", null));
+        for (Utilisateur compte : List.of(ahmed, leila, sami, ines, youssef)) {
+            compte.setMotDePasse(passwordEncoder.encode(MOT_DE_PASSE));
+            utilisateurRepository.save(compte);
+        }
         Entreprise nova = entrepriseService.ajouterEntreprise(new Entreprise("Nova Logiciels (fictive)",
                 "Route de Tunis, Sfax", "contact@nova.example", null, "Édition de logiciels"));
         Entreprise medina = entrepriseService.ajouterEntreprise(new Entreprise("Medina Réseaux (fictive)",
