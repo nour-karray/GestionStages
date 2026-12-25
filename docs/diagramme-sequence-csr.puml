@@ -1,7 +1,7 @@
 @startuml
 title Scénario CSR : l'enseignant valide une étape
 actor Enseignant
-participant "stage.js\n(navigateur)" as Vue
+participant "Etapes.jsx et DetailStage.jsx\n(composants React)" as Vue
 participant "api.js\n(navigateur)" as Api
 participant SessionInterceptor as Session
 participant EtapeRestController as Rest
@@ -29,8 +29,9 @@ else autorisé
     Service --> Rest : Etape
     Rest --> Api : 200 EtapeDto (JSON)
     Api --> Vue : objet JavaScript
-    Vue -> Api : relecture du stage (GET)
+    Vue -> Api : recharger() : relecture du stage (GET)
     Api --> Vue : données JSON à jour
-    Vue --> Enseignant : page reconstruite sans rechargement
+    Vue -> Vue : setDonnees() : nouvel état
+Vue --> Enseignant : React met à jour l'écran
 end
 @enduml

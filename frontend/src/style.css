@@ -177,3 +177,6 @@ dialog::backdrop { background: rgb(23 38 43 / 55%); }
     td::before { content: attr(data-titre); color: var(--discret); font-size: .875rem; }
     td .actions { flex-wrap: wrap; }
 }
+
+.centre { text-align: center; margin-top: 4rem; }
+.entrees:empty, .fil:empty { display: none; }

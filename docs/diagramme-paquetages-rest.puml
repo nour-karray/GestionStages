@@ -1,6 +1,6 @@
 @startuml
 title Paquetages de l'API REST et de l'interface CSR
-package "static/app (navigateur)" as csr
+package "frontend : React (navigateur)" as csr
 package "tn.iit.gestionstages" {
     package rest
     package dto

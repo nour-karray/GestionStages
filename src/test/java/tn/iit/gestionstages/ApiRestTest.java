@@ -270,13 +270,11 @@ class ApiRestTest {
                 .andExpect(jsonPath("$.stagesParType.PFE").value(greaterThanOrEqualTo(1)));
     }
 
-    // ===== Interface CSR =====
+    // ===== Interface CSR (ses fichiers sont générés par Vite, absents tant que npm run build n'a pas été lancé) =====
 
     @Test
-    void sertLInterfaceCsrSansConnexion() throws Exception {
+    void redirigeVersLInterfaceCsrSansConnexion() throws Exception {
         mvc.perform(get("/app")).andExpect(redirectedUrl("/app/index.html"));
-        mvc.perform(get("/app/index.html")).andExpect(status().isOk());
-        mvc.perform(get("/app/js/app.js")).andExpect(status().isOk());
     }
 
     // ===== Outils =====

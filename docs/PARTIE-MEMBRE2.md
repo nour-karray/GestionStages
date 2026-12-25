@@ -9,7 +9,7 @@
 | `securite` | Rôles, utilisateur en session, `SessionInterceptor` |
 | `service` | `AuthentificationService` (connexion), ajouté car aucun service ne la couvrait |
 | `config` | `WebConfig`, `InitialisationAdmin`, `DonneesDemo` (profil `demo`) |
-| `resources/static/app` | Interface CSR : HTML, CSS et modules JavaScript |
+| `frontend` | Interface CSR en React + Vite |
 | `ApiRestTest` | 15 tests de l'API, du contrôleur à la base H2 |
 
 ## Essayer
@@ -18,9 +18,14 @@ Avec Docker, dans `.env`, ajouter `SPRING_PROFILES_ACTIVE=demo`, puis `docker co
 En local, avec MySQL démarré :
 
 ```powershell
+npm --prefix frontend ci
+npm --prefix frontend run build
 $env:SPRING_PROFILES_ACTIVE = "demo"
 mvn spring-boot:run
 ```
+
+Pour modifier l'interface avec rechargement immédiat, laisser Spring Boot tourner et lancer, dans un
+second terminal, `npm --prefix frontend run dev`, puis ouvrir http://localhost:5173/app/.
 
 Interface : http://localhost:8080/app. Comptes fictifs, mot de passe `0000` :
 `admin@gmail.com`, `enseignant@gmail.com` (enseignant), `etudiant@gmail.com` (étudiant).
@@ -30,10 +35,11 @@ le compte administrateur est alors créé, et il crée les autres comptes depuis
 
 ## Choix de conception
 
-- **CSR en JavaScript sans framework.** La page unique appelle l'API avec `fetch` et construit l'affichage
-  dans le navigateur. Elle est servie par Spring Boot, donc même origine : ni CORS, ni serveur Node, ni
-  changement du Dockerfile. Un framework comme React aurait apporté des composants tout faits, au prix
-  d'une deuxième chaîne de construction.
+- **CSR en React + Vite.** L'écran est découpé en composants qui gèrent leur propre état (architecture CBA du
+  cours) et il est construit dans le navigateur à partir du JSON de l'API.
+- **Une seule origine, sans CORS.** En développement, le proxy de Vite transmet `/api` à Spring Boot. En
+  production, `npm run build` place les fichiers dans `static/app` et Spring Boot les sert dans le même jar.
+- **HashRouter.** Les adresses sont de la forme `/app/#/stages/3` : le serveur n'a qu'une page à fournir.
 - **DTO.** Les entités ne sont jamais sérialisées : le hash du mot de passe ne sort pas, et les relations
   bidirectionnelles (Stage, Etudiant) ne créent pas de boucle JSON.
 - **Contrôleurs sans règle métier.** Ils convertissent et délèguent aux interfaces de service du membre 3.
@@ -41,7 +47,17 @@ le compte administrateur est alors créé, et il crée les autres comptes depuis
   peuvent partager cette session avec l'attribut `UtilisateurConnecte.CLE_SESSION`.
 - **Droits à deux niveaux.** `@RolesAutorises` contrôle le rôle ; `ControleAcces` (service) contrôle le lien
   avec le stage.
-- **Affichage sûr.** Les données sont insérées comme texte, jamais avec `innerHTML`.
+- **Affichage sûr.** React insère les données comme texte ; `dangerouslySetInnerHTML` n'est pas utilisé.
+
+## Organisation de `frontend/src`
+
+| Dossier | Rôle |
+|---|---|
+| `api/api.js` | Tous les appels HTTP (`fetch`) et la traduction des erreurs |
+| `contextes` | Utilisateur connecté et messages, partagés avec `useContext` |
+| `hooks/useChargement.js` | Chargement et rechargement de données (`useEffect`, `useState`) |
+| `composants` | Boutons, formulaires, fenêtres, liste paginée, menu |
+| `pages` | Un composant par écran ; `pages/stage` contient les sections du détail d'un stage |
 
 ## Points d'accès
 

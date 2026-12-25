@@ -29,7 +29,7 @@ async function appeler(methode, chemin, corps) {
     }
     const donnees = await reponse.json().catch(() => null);
     if (!reponse.ok) {
-        // Session expirée pendant l'utilisation : app.js affiche alors la connexion
+        // Session expirée pendant l'utilisation : SessionContext affiche alors la connexion
         if (reponse.status === 401 && !chemin.startsWith('/auth/')) {
             window.dispatchEvent(new CustomEvent('session-expiree'));
         }

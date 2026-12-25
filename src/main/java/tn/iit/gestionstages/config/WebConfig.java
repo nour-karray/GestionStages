@@ -8,7 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import tn.iit.gestionstages.securite.SessionInterceptor;
 
 /**
- * Configuration web : protection de l'API par la session et adresse courte de l'interface CSR.
+ * Configuration web : protection de l'API par la session et adresse courte de l'interface CSR (React).
  * Les pages Thymeleaf (hors /api) ne sont pas concernées par l'intercepteur.
  */
 @Configuration

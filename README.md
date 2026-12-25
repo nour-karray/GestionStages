@@ -11,7 +11,7 @@ Backend académique de gestion et de suivi des stages universitaires. Le projet 
 
 ## Technologies et architecture
 
-Java 17, Spring Boot 3.5.7, Spring Data JPA, Hibernate, MySQL, Maven, Jakarta Validation et BCrypt. Les tests utilisent Spring Boot Test, H2 et Testcontainers pour MySQL. Docker et Docker Compose permettent de lancer l'application et la base.
+Java 17, Spring Boot 3.5.7, Spring Data JPA, Hibernate, MySQL, Maven, Jakarta Validation et BCrypt. Les tests utilisent Spring Boot Test, H2 et Testcontainers pour MySQL. L'interface CSR utilise React et Vite (dossier `frontend`). Docker et Docker Compose permettent de lancer l'application et la base.
 
 Sous `src/main/java/tn/iit/gestionstages/`, les packages sont organisés ainsi
 
@@ -26,7 +26,7 @@ Les sous-types d'Utilisateur sont Étudiant, Enseignant et Administrateur, avec 
 
 ## Prérequis
 
-Installer Java 17 et Maven 3.9 ou compatible. Pour un lancement local, disposer d'un serveur MySQL accessible. Docker avec Compose est nécessaire pour le lancement conteneurisé et les tests MySQL.
+Installer Java 17, Maven 3.9 ou compatible et Node.js 22.12 ou plus récent. Pour un lancement local, disposer d'un serveur MySQL accessible. Docker avec Compose est nécessaire pour le lancement conteneurisé et les tests MySQL.
 
 ## Lancement local
 
@@ -36,6 +36,8 @@ Créer la base `gestion_stages` et configurer un compte MySQL autorisé à y acc
 $env:DB_URL = "jdbc:mysql://localhost:3308/gestion_stages?serverTimezone=Africa%2FTunis"
 $env:DB_USERNAME = "votre_utilisateur"
 $env:DB_PASSWORD = Read-Host "Mot de passe MySQL"
+npm --prefix frontend ci
+npm --prefix frontend run build
 mvn spring-boot:run
 ```
 
