@@ -1,0 +1,120 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+
+enum StatutStage {
+  EN_ATTENTE
+  EN_COURS
+  TERMINE
+  ANNULE
+}
+enum TypeStage {
+  INITIATION
+  PERFECTIONNEMENT
+  PFE
+}
+enum StatutReunion {
+  PLANIFIEE
+  REALISEE
+  ANNULEE
+}
+enum StatutEtape {
+  A_FAIRE
+  EN_COURS
+  EN_ATTENTE
+  VALIDEE
+  A_CORRIGER
+}
+
+abstract class Utilisateur {
+  id : Long
+  nom : String
+  prenom : String
+  email : String
+  motDePasse : String
+  actif : boolean
+}
+class Administrateur { fonction : String }
+class Etudiant {
+  matricule : String
+  specialite : String
+  niveau : String
+  telephone : String
+}
+class Enseignant {
+  grade : String
+  departement : String
+  telephone : String
+}
+class Entreprise {
+  id : Long
+  raisonSociale : String
+  adresse : String
+  email : String
+  telephone : String
+  secteurActivite : String
+}
+class Stage {
+  id : Long
+  sujet : String
+  description : String
+  dateDebut : LocalDate
+  dateFin : LocalDate
+  typeStage : TypeStage
+  statut : StatutStage
+  version : long
+}
+class Reunion {
+  id : Long
+  objet : String
+  dateHeure : LocalDateTime
+  lieu : String
+  compteRendu : String
+  statut : StatutReunion
+  version : long
+}
+class Avancement {
+  id : Long
+  description : String
+  pourcentage : int
+  dateDeclaration : LocalDateTime
+}
+class Livrable {
+  id : Long
+  titre : String
+  description : String
+  lien : String
+  dateDepot : LocalDateTime
+}
+class Observation {
+  id : Long
+  commentaire : String
+  recommandation : String
+  dateCreation : LocalDateTime
+}
+class Etape {
+  id : Long
+  titre : String
+  description : String
+  dateEcheance : LocalDate
+  dateValidation : LocalDateTime
+  statut : StatutEtape
+  version : long
+}
+
+Utilisateur <|-- Administrateur
+Utilisateur <|-- Etudiant
+Utilisateur <|-- Enseignant
+Etudiant "1" -- "0..*" Stage : etudiant
+Enseignant "0..1" -- "0..*" Stage : encadrant
+Entreprise "1" -- "0..*" Stage
+Stage "1" -- "0..*" Reunion
+Stage "1" -- "0..*" Avancement
+Stage "1" -- "0..*" Livrable
+Stage "1" -- "0..*" Observation
+Stage "1" -- "0..*" Etape
+Etape "0..1" -- "0..*" Livrable
+Etape "0..1" -- "0..*" Observation
+Enseignant "1" -- "0..*" Observation : auteur
+Enseignant "0..1" -- "0..*" Etape : validePar
+@enduml

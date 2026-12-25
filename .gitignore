@@ -1,0 +1,32 @@
+# Compiled class files et répertoire de build Maven
+target/
+bin/
+*.class
+*.tmp
+*.bak
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse / Spring Tool Suite (STS)
+.classpath
+.project
+.settings/
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+
+# Variables d'environnement (le fichier d'exemple reste versionné)
+.env
+.env.*
+!.env.example
+
+# Fichiers système
+.DS_Store
+Thumbs.db

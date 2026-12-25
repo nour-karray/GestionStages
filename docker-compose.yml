@@ -1,0 +1,42 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      # Compte administrateur du serveur MySQL (jamais utilisé par l'application).
+      # Si MYSQL_ROOT_PASSWORD n'est pas défini dans .env, DB_PASSWORD est repris (ancienne configuration).
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-${DB_PASSWORD:?Definir DB_PASSWORD dans le fichier .env}}
+      MYSQL_DATABASE: gestion_stages
+      # Compte applicatif dédié, créé à la première initialisation du volume (ne peut pas s'appeler root)
+      MYSQL_USER: ${DB_USERNAME:-gestion_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Definir DB_PASSWORD dans le fichier .env}
+      TZ: Africa/Tunis
+    ports:
+      # Publié uniquement sur la machine locale ; 3309 par défaut pour ne pas entrer en conflit
+      # avec le MySQL de XAMPP (3308). Modifiable avec MYSQL_HOST_PORT dans .env.
+      - "127.0.0.1:${MYSQL_HOST_PORT:-3309}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      # Dans le réseau Docker : nom du service et port interne 3306
+      DB_URL: jdbc:mysql://mysql:3306/gestion_stages?serverTimezone=Africa%2FTunis&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: ${DB_USERNAME:-gestion_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Definir DB_PASSWORD dans le fichier .env}
+      TZ: Africa/Tunis
+    ports:
+      # Port de la machine hôte configurable (APP_PORT dans .env) ; le conteneur écoute toujours sur 8080
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  mysql_data:
