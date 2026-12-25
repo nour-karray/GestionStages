@@ -5,7 +5,7 @@ import Fenetre from './Fenetre.jsx';
 import Formulaire from './Formulaire.jsx';
 
 // Bouton qui appelle l'API : désactivé pendant l'appel, puis affiche le résultat
-export function BoutonAction({ action, succes, classe = '', children }) {
+export function BoutonAction({ action, succes, classe = '', Icone, etiquette, children }) {
     const [enCours, setEnCours] = useState(false);
     const notifier = useNotifier();
 
@@ -24,12 +24,15 @@ export function BoutonAction({ action, succes, classe = '', children }) {
     }
 
     return (
-        <button type="button" className={'bouton ' + classe} disabled={enCours} onClick={executer}>{children}</button>
+        <button type="button" className={'bouton ' + classe} disabled={enCours} aria-label={etiquette}
+                title={etiquette} onClick={executer}>
+            {Icone && <Icone className="icone" />}{children}
+        </button>
     );
 }
 
 // Bouton qui demande une confirmation avant d'agir
-export function BoutonConfirmation({ titre, texte, libelleAction, action, succes, classe = '', children }) {
+export function BoutonConfirmation({ titre, texte, libelleAction, action, succes, classe = '', Icone, children }) {
     const [ouvert, setOuvert] = useState(false);
     const [erreur, setErreur] = useState('');
     const [enCours, setEnCours] = useState(false);
@@ -55,10 +58,11 @@ export function BoutonConfirmation({ titre, texte, libelleAction, action, succes
 
     return (
         <>
-            <button type="button" className={'bouton ' + classe} onClick={ouvrir}>{children}</button>
+            <button type="button" className={'bouton ' + classe} onClick={ouvrir}>
+                {Icone && <Icone className="icone" />}{children}
+            </button>
             {ouvert && (
-                <Fenetre fermer={() => setOuvert(false)}>
-                    <h2>{titre}</h2>
+                <Fenetre titre={titre} fermer={() => setOuvert(false)}>
                     <p>{texte}</p>
                     <Erreur message={erreur} />
                     <div className="actions fin">
@@ -77,7 +81,7 @@ export function BoutonConfirmation({ titre, texte, libelleAction, action, succes
  * Bouton qui ouvre un formulaire. "champs" est une liste, ou une fonction (éventuellement asynchrone)
  * quand il faut d'abord charger des listes déroulantes.
  */
-export function BoutonFormulaire({ champs, titre, libelleAction, envoyer, succes, classe = '', children }) {
+export function BoutonFormulaire({ champs, titre, libelleAction, envoyer, succes, classe = '', Icone, children }) {
     const [champsOuverts, setChampsOuverts] = useState(null);
     const notifier = useNotifier();
 
@@ -93,10 +97,10 @@ export function BoutonFormulaire({ champs, titre, libelleAction, envoyer, succes
 
     return (
         <>
-            <BoutonAction action={ouvrir} classe={classe}>{children}</BoutonAction>
+            <BoutonAction action={ouvrir} classe={classe} Icone={Icone}>{children}</BoutonAction>
             {champsOuverts && (
-                <Fenetre fermer={() => setChampsOuverts(null)}>
-                    <Formulaire titre={titre} champs={champsOuverts} libelleAction={libelleAction} envoyer={valider}
+                <Fenetre titre={titre} fermer={() => setChampsOuverts(null)}>
+                    <Formulaire champs={champsOuverts} libelleAction={libelleAction} envoyer={valider}
                                 fermer={() => setChampsOuverts(null)} />
                 </Fenetre>
             )}

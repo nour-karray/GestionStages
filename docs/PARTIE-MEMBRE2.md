@@ -25,7 +25,8 @@ mvn spring-boot:run
 ```
 
 Pour modifier l'interface avec rechargement immédiat, laisser Spring Boot tourner et lancer, dans un
-second terminal, `npm --prefix frontend run dev`, puis ouvrir http://localhost:5173/app/.
+second terminal, `npm --prefix frontend run dev`, puis ouvrir http://localhost:5173/app/. Dans ce mode, la page
+de connexion propose un accès rapide aux comptes de démonstration (`frontend/.env.development`).
 
 Interface : http://localhost:8080/app. Comptes fictifs, mot de passe `0000` :
 `admin@gmail.com`, `enseignant@gmail.com` (enseignant), `etudiant@gmail.com` (étudiant).

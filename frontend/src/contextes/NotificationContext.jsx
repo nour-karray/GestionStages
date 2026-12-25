@@ -1,3 +1,4 @@
+import { CircleCheck, CircleX } from 'lucide-react';
 import { createContext, useCallback, useContext, useRef, useState } from 'react';
 
 const NotificationContext = createContext(null);
@@ -18,7 +19,12 @@ export function NotificationProvider({ children }) {
         <NotificationContext.Provider value={notifier}>
             {children}
             <div id="notifications" role="status" aria-live="polite">
-                {messages.map((m) => <div key={m.id} className={'notification ' + m.type}>{m.texte}</div>)}
+                {messages.map((m) => (
+                    <div key={m.id} className={'notification ' + m.type}>
+                        {m.type === 'erreur' ? <CircleX className="icone" /> : <CircleCheck className="icone" />}
+                        <span>{m.texte}</span>
+                    </div>
+                ))}
             </div>
         </NotificationContext.Provider>
     );

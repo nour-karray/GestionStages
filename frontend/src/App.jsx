@@ -1,3 +1,4 @@
+import { Briefcase, Building2, CalendarDays, GraduationCap, LayoutDashboard, Users } from 'lucide-react';
 import { Link, Route, Routes } from 'react-router-dom';
 import Menu from './composants/Menu.jsx';
 import { useSession } from './contextes/SessionContext.jsx';
@@ -11,19 +12,19 @@ import DetailStage from './pages/stage/DetailStage.jsx';
 // Pages de chaque rôle. L'API vérifie aussi les droits : masquer un lien n'est pas une sécurité.
 const PAGES = {
     ADMINISTRATEUR: [
-        { chemin: '/', titre: 'Tableau de bord', page: <TableauDeBord /> },
-        { chemin: '/stages', titre: 'Stages', page: <Stages /> },
-        { chemin: '/etudiants', titre: 'Étudiants', page: <Etudiants /> },
-        { chemin: '/enseignants', titre: 'Enseignants', page: <Enseignants /> },
-        { chemin: '/entreprises', titre: 'Entreprises', page: <Entreprises /> }
+        { chemin: '/', titre: 'Tableau de bord', Icone: LayoutDashboard, page: <TableauDeBord /> },
+        { chemin: '/stages', titre: 'Stages', Icone: Briefcase, page: <Stages /> },
+        { chemin: '/etudiants', titre: 'Étudiants', Icone: GraduationCap, page: <Etudiants /> },
+        { chemin: '/enseignants', titre: 'Enseignants', Icone: Users, page: <Enseignants /> },
+        { chemin: '/entreprises', titre: 'Entreprises', Icone: Building2, page: <Entreprises /> }
     ],
     ENSEIGNANT: [
-        { chemin: '/', titre: 'Stages encadrés', page: <MesStages /> },
-        { chemin: '/etudiants', titre: 'Mes étudiants', page: <MesEtudiants /> },
-        { chemin: '/reunions', titre: 'Réunions', page: <MesReunions /> }
+        { chemin: '/', titre: 'Stages encadrés', Icone: Briefcase, page: <MesStages /> },
+        { chemin: '/etudiants', titre: 'Mes étudiants', Icone: GraduationCap, page: <MesEtudiants /> },
+        { chemin: '/reunions', titre: 'Réunions', Icone: CalendarDays, page: <MesReunions /> }
     ],
     ETUDIANT: [
-        { chemin: '/', titre: 'Mes stages', page: <MesStages /> }
+        { chemin: '/', titre: 'Mes stages', Icone: Briefcase, page: <MesStages /> }
     ]
 };
 

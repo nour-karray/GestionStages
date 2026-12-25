@@ -1,3 +1,4 @@
+import { FileText, Plus } from 'lucide-react';
 import { api } from '../../api/api.js';
 import { Panneau, Vide } from '../../composants/Affichage.jsx';
 import { BoutonFormulaire } from '../../composants/Boutons.jsx';
@@ -13,14 +14,14 @@ export default function Livrables({ stageId, etapes, livrables, recharger, peutD
         champEtape(etapes)
     ];
     const deposer = peutDeposer && (
-        <BoutonFormulaire titre="Déposer un livrable" champs={champs} libelleAction="Déposer" succes="Livrable déposé"
+        <BoutonFormulaire titre="Déposer un livrable" champs={champs} libelleAction="Déposer" succes="Livrable déposé" Icone={Plus}
                           envoyer={async (d) => { await api.post(`/stages/${stageId}/livrables`, d); await recharger(); }}>
             Déposer
         </BoutonFormulaire>
     );
 
     return (
-        <Panneau titre="Livrables" action={deposer}>
+        <Panneau titre="Livrables" Icone={FileText} action={deposer}>
             {livrables.length === 0 && <Vide>Aucun livrable.</Vide>}
             <ul className="entrees">
                 {livrables.map((l) => (

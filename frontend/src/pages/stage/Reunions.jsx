@@ -1,3 +1,4 @@
+import { CalendarDays, NotebookPen, Pencil, Plus, X } from 'lucide-react';
 import { api } from '../../api/api.js';
 import { Panneau, Statut, Vide } from '../../composants/Affichage.jsx';
 import { BoutonConfirmation, BoutonFormulaire } from '../../composants/Boutons.jsx';
@@ -16,14 +17,14 @@ const CHAMPS_COMPTE_RENDU = [{ nom: 'compteRendu', libelle: 'Compte rendu', type
 export default function Reunions({ stageId, reunions, recharger, peutGerer }) {
     const planifier = peutGerer && (
         <BoutonFormulaire titre="Planifier une réunion" champs={champs()} libelleAction="Planifier"
-                          succes="Réunion planifiée"
+                          succes="Réunion planifiée" Icone={Plus}
                           envoyer={async (d) => { await api.post(`/stages/${stageId}/reunions`, d); await recharger(); }}>
             Planifier
         </BoutonFormulaire>
     );
 
     return (
-        <Panneau titre="Réunions" action={planifier}>
+        <Panneau titre="Réunions" Icone={CalendarDays} couleur="ciel" action={planifier}>
             {reunions.length === 0 && <Vide>Aucune réunion.</Vide>}
             <ul className="entrees">
                 {reunions.map((r) => (
@@ -34,18 +35,18 @@ export default function Reunions({ stageId, reunions, recharger, peutGerer }) {
                         {peutGerer && r.statut === 'PLANIFIEE' && (
                             <div className="actions">
                                 <BoutonFormulaire titre="Compte rendu de la réunion" champs={CHAMPS_COMPTE_RENDU}
-                                                  libelleAction="Enregistrer" succes="Compte rendu enregistré"
+                                                  libelleAction="Enregistrer" succes="Compte rendu enregistré" Icone={NotebookPen}
                                                   envoyer={async (d) => { await api.post(`/reunions/${r.id}/compte-rendu`, d); await recharger(); }}>
                                     Compte rendu
                                 </BoutonFormulaire>
                                 <BoutonFormulaire titre="Modifier la réunion" champs={champs(r)}
-                                                  libelleAction="Enregistrer" succes="Réunion modifiée"
+                                                  libelleAction="Enregistrer" succes="Réunion modifiée" Icone={Pencil}
                                                   envoyer={async (d) => { await api.put(`/reunions/${r.id}`, d); await recharger(); }}>
                                     Modifier
                                 </BoutonFormulaire>
                                 <BoutonConfirmation titre="Annuler cette réunion ?" libelleAction="Annuler la réunion"
                                                     texte="Elle restera visible dans l'historique." classe="danger"
-                                                    succes="Réunion annulée"
+                                                    succes="Réunion annulée" Icone={X}
                                                     action={async () => { await api.post(`/reunions/${r.id}/annulation`); await recharger(); }}>
                                     Annuler
                                 </BoutonConfirmation>

@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/api.js';
@@ -57,9 +58,9 @@ export default function Stages() {
 
     return (
         <>
-            <Entete titre="Stages">
+            <Entete titre="Stages" sousTitre="Créez les stages, affectez les encadrants et suivez leur statut.">
                 <BoutonFormulaire titre="Créer un stage" champs={() => champsStage()} libelleAction="Enregistrer"
-                                  classe="principal" succes="Stage créé" envoyer={creer}>
+                                  classe="principal" Icone={Plus} succes="Stage créé" envoyer={creer}>
                     Créer un stage
                 </BoutonFormulaire>
             </Entete>

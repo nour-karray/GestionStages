@@ -1,20 +1,47 @@
-import { Link, NavLink } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useSession } from '../contextes/SessionContext.jsx';
 import { libelle } from '../utils/format.js';
 import { BoutonAction } from './Boutons.jsx';
+import { Marque } from './Logo.jsx';
+
+const ESPACES = {
+    ADMINISTRATEUR: 'Administration', ENSEIGNANT: 'Espace encadrant', ETUDIANT: 'Espace stagiaire'
+};
 
 export default function Menu({ pages }) {
     const { utilisateur, deconnecter } = useSession();
     return (
-        <div className="barre">
-            <Link className="marque" to="/">Gestion des stages</Link>
-            <nav aria-label="Menu principal">
-                {pages.map((p) => <NavLink key={p.chemin} to={p.chemin} end={p.chemin === '/'}>{p.titre}</NavLink>)}
-            </nav>
-            <div className="compte">
-                <span>{utilisateur.prenom} {utilisateur.nom}<small>{libelle(utilisateur.role)}</small></span>
-                <BoutonAction action={deconnecter}>Se déconnecter</BoutonAction>
-            </div>
-        </div>
+        <>
+            <header className="barre">
+                <Link className="marque" to="/"><Marque sousTitre={ESPACES[utilisateur.role]} /></Link>
+                <nav className="pastilles-menu" aria-label="Menu principal">
+                    <Liens pages={pages} />
+                </nav>
+                <div className={'compte role-' + utilisateur.role.toLowerCase()}>
+                    <span className="avatar" aria-hidden="true">{utilisateur.prenom[0]}</span>
+                    <span className="nom">{utilisateur.prenom} {utilisateur.nom}</span>
+                    <span className="badge">{libelle(utilisateur.role)}</span>
+                    <BoutonAction action={deconnecter} classe="rond" etiquette="Se déconnecter"><LogOut className="icone" /></BoutonAction>
+                </div>
+            </header>
+            {pages.length > 1 && (
+                <nav className="menu-mobile" aria-label="Menu mobile"><Liens pages={pages} /></nav>
+            )}
+        </>
     );
+}
+
+function Liens({ pages }) {
+    const { pathname } = useLocation();
+    // Le détail d'un stage appartient à la liste des stages : page d'accueil de l'enseignant et de l'étudiant
+    const listeStages = pages.some((p) => p.chemin === '/stages') ? '/stages' : '/';
+    const actif = pathname.startsWith('/stages/') ? listeStages : pathname;
+
+    return pages.map(({ chemin, titre, Icone }) => (
+        <Link key={chemin} to={chemin} className={chemin === actif ? 'active' : undefined}
+              aria-current={chemin === actif ? 'page' : undefined}>
+            <Icone className="icone" />{titre}
+        </Link>
+    ));
 }

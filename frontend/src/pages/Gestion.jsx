@@ -1,4 +1,5 @@
 // Gestion des étudiants, des enseignants et des entreprises : même écran, décrit par une configuration.
+import { Pencil, Plus, Trash2, UserX } from 'lucide-react';
 import { useState } from 'react';
 import { api } from '../api/api.js';
 import { Entete } from '../composants/Affichage.jsx';
@@ -26,7 +27,7 @@ const champsCompte = (e) => [
 const champTelephone = (e) => ({ nom: 'telephone', libelle: 'Téléphone', type: 'tel', max: 20, valeur: e?.telephone });
 
 const ETUDIANTS = {
-    titre: 'Étudiants', chemin: '/etudiants', ajout: 'Ajouter un étudiant', edition: 'Modifier l\'étudiant',
+    titre: 'Étudiants', sousTitre: 'Comptes des étudiants en stage.', chemin: '/etudiants', ajout: 'Ajouter un étudiant', edition: 'Modifier l\'étudiant',
     recherche: 'Nom, prénom ou matricule', aucun: 'Aucun étudiant trouvé.', compte: true, nom: nomComplet,
     colonnes: [
         { titre: 'Matricule', valeur: (e) => e.matricule },
@@ -43,7 +44,7 @@ const ETUDIANTS = {
 };
 
 const ENSEIGNANTS = {
-    titre: 'Enseignants', chemin: '/enseignants', ajout: 'Ajouter un enseignant', edition: 'Modifier l\'enseignant',
+    titre: 'Enseignants', sousTitre: 'Comptes des enseignants encadrants.', chemin: '/enseignants', ajout: 'Ajouter un enseignant', edition: 'Modifier l\'enseignant',
     recherche: 'Nom ou prénom', aucun: 'Aucun enseignant trouvé.', compte: true, nom: nomComplet,
     colonnes: [
         { titre: 'Nom', valeur: nomComplet },
@@ -59,7 +60,7 @@ const ENSEIGNANTS = {
 };
 
 const ENTREPRISES = {
-    titre: 'Entreprises', chemin: '/entreprises', ajout: 'Ajouter une entreprise', edition: 'Modifier l\'entreprise',
+    titre: 'Entreprises', sousTitre: 'Entreprises d\'accueil des stagiaires.', chemin: '/entreprises', ajout: 'Ajouter une entreprise', edition: 'Modifier l\'entreprise',
     recherche: 'Raison sociale', aucun: 'Aucune entreprise trouvée.', compte: false, nom: (e) => e.raisonSociale,
     colonnes: [
         { titre: 'Raison sociale', valeur: (e) => e.raisonSociale },
@@ -91,7 +92,7 @@ function Gestion({ config }) {
         valeur: (e) => (
             <div className="actions">
                 <BoutonFormulaire titre={config.edition} champs={() => config.champs(e)} libelleAction="Enregistrer"
-                                  succes="Modification enregistrée"
+                                  succes="Modification enregistrée" Icone={Pencil}
                                   envoyer={async (donnees) => { await api.put(`${chemin}/${e.id}`, donnees); recharger(); }}>
                     Modifier
                 </BoutonFormulaire>
@@ -99,12 +100,12 @@ function Gestion({ config }) {
                     <BoutonConfirmation titre="Désactiver ce compte ?" libelleAction="Désactiver"
                                         texte={`${config.nom(e)} ne pourra plus se connecter. Son historique est conservé. `
                                             + 'La réactivation n\'est pas disponible dans l\'application.'}
-                                        succes="Compte désactivé"
+                                        succes="Compte désactivé" Icone={UserX}
                                         action={async () => { await api.patch(`${chemin}/${e.id}/desactivation`); recharger(); }}>
                         Désactiver
                     </BoutonConfirmation>
                 )}
-                <BoutonConfirmation titre="Supprimer définitivement ?" libelleAction="Supprimer" classe="danger"
+                <BoutonConfirmation titre="Supprimer définitivement ?" libelleAction="Supprimer" classe="danger" Icone={Trash2}
                                     texte={`${config.nom(e)} sera supprimé de la base.`} succes="Suppression effectuée"
                                     action={async () => { await api.supprimer(`${chemin}/${e.id}`); recharger(); }}>
                     Supprimer
@@ -115,9 +116,9 @@ function Gestion({ config }) {
 
     return (
         <>
-            <Entete titre={config.titre}>
+            <Entete titre={config.titre} sousTitre={config.sousTitre}>
                 <BoutonFormulaire titre={config.ajout} champs={() => config.champs()} libelleAction="Enregistrer"
-                                  classe="principal" succes="Ajout enregistré"
+                                  classe="principal" Icone={Plus} succes="Ajout enregistré"
                                   envoyer={async (donnees) => { await api.post(chemin, donnees); recharger(); }}>
                     {config.ajout}
                 </BoutonFormulaire>

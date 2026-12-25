@@ -47,7 +47,7 @@ export default function DetailStage() {
     // Chaque section reçoit les données et les droits dont elle a besoin
     return (
         <>
-            <Entete titre={stage.sujet}>
+            <Entete titre={stage.sujet} sousTitre={`${stage.etudiant.libelle}, ${stage.entreprise.libelle}`}>
                 {utilisateur.role === 'ADMINISTRATEUR' && ouvert && <ActionsAdmin stage={stage} recharger={recharger} />}
             </Entete>
             <Fiche stage={stage} progression={donnees.progression} />

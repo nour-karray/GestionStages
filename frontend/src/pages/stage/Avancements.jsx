@@ -1,3 +1,4 @@
+import { Plus, TrendingUp } from 'lucide-react';
 import { api } from '../../api/api.js';
 import { Panneau, Vide } from '../../composants/Affichage.jsx';
 import { BoutonFormulaire } from '../../composants/Boutons.jsx';
@@ -11,14 +12,14 @@ export default function Avancements({ stageId, avancements, recharger, peutDecla
     ];
     const declarer = peutDeclarer && (
         <BoutonFormulaire titre="Déclarer mon avancement" champs={champs} libelleAction="Déclarer"
-                          succes="Avancement déclaré"
+                          succes="Avancement déclaré" Icone={Plus}
                           envoyer={async (d) => { await api.post(`/stages/${stageId}/avancements`, d); await recharger(); }}>
             Déclarer
         </BoutonFormulaire>
     );
 
     return (
-        <Panneau titre="Avancement déclaré" action={declarer}>
+        <Panneau titre="Avancement déclaré" Icone={TrendingUp} couleur="vert" action={declarer}>
             {avancements.length === 0 && <Vide>Aucune déclaration.</Vide>}
             <ul className="entrees">
                 {avancements.map((a) => (

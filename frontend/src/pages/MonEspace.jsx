@@ -2,22 +2,23 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Entete, Statut } from '../composants/Affichage.jsx';
-import { Filtre } from '../composants/Filtres.jsx';
+import { Pastilles } from '../composants/Filtres.jsx';
 import Liste from '../composants/ListePaginee.jsx';
 import { useSession } from '../contextes/SessionContext.jsx';
 import { dateHeure, options, STATUTS_STAGE } from '../utils/format.js';
 import { COLONNES_STAGE as C } from './colonnesStage.jsx';
 
-const FILTRES = [{ valeur: '', texte: 'Tous les statuts' }, ...options(STATUTS_STAGE)];
+const FILTRES = [{ valeur: '', texte: 'Tous' }, ...options(STATUTS_STAGE)];
 
 export function MesStages() {
     const enseignant = useSession().utilisateur.role === 'ENSEIGNANT';
     const [statut, setStatut] = useState('');
     return (
         <>
-            <Entete titre={enseignant ? 'Stages encadrés' : 'Mes stages'} />
+            <Entete titre={enseignant ? 'Stages encadrés' : 'Mes stages'}
+                    sousTitre="Ouvrez un stage pour consulter ses étapes, réunions, livrables et observations." />
             <div className="filtres">
-                <Filtre libelle="Filtrer par statut" options={FILTRES} valeur={statut} changer={setStatut} />
+                <Pastilles libelle="Filtrer par statut" options={FILTRES} valeur={statut} changer={setStatut} />
             </div>
             <Liste chemin="/moi/stages" parametres={{ statut }}
                    colonnes={[C.sujet, enseignant ? C.etudiant : C.encadrant, C.entreprise, C.type, C.periode, C.statut]}
@@ -37,7 +38,7 @@ const COLONNES_ETUDIANT = [
 
 export const MesEtudiants = () => (
     <>
-        <Entete titre="Mes étudiants" />
+        <Entete titre="Mes étudiants" sousTitre="Étudiants dont vous encadrez au moins un stage." />
         <Liste chemin="/moi/etudiants" colonnes={COLONNES_ETUDIANT} messageVide="Aucun étudiant ne vous est affecté." />
     </>
 );
@@ -53,7 +54,7 @@ const COLONNES_REUNION = [
 
 export const MesReunions = () => (
     <>
-        <Entete titre="Réunions" />
+        <Entete titre="Réunions" sousTitre="Toutes les réunions des stages que vous encadrez." />
         <Liste chemin="/moi/reunions" colonnes={COLONNES_REUNION}
                messageVide="Aucune réunion. Ouvrez un stage pour en planifier une." />
     </>
