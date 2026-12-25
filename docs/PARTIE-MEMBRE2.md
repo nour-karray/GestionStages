@@ -129,6 +129,31 @@ Format unique `ErreurDto` : `date`, `statut`, `erreur`, `message`, `chemin`, `ch
 | 409 | Email ou matricule déjà utilisé, modification concurrente |
 | 422 | Règle métier refusée (par exemple démarrer un stage sans encadrant) |
 
+## Tester l'API avec ARC (Advanced REST Client)
+
+Importer `docs/arc/GestionStages-ARC.json` dans ARC : File, Import data, « Postman's data export ». Les 18 requêtes
+apparaissent dans Saved ; les envoyer dans l'ordre, sur une base de démonstration neuve. ARC conserve le cookie de
+session entre les requêtes, donc la connexion (01, 10, 14) détermine le rôle des suivantes.
+
+| N° | Requête | Code | Ce que cela montre |
+|---|---|---:|---|
+| 01, 10, 14 | POST `/api/auth/connexion` | 200 | Session de chaque rôle |
+| 02 | GET `/api/etudiants` | 200 | Page de DTO, sans mot de passe |
+| 03 | POST `/api/entreprises` | 201 | Création |
+| 04 | PUT `/api/entreprises/3` | 200 | Modification |
+| 05 | DELETE `/api/entreprises/3` | 204 | Suppression |
+| 06 | GET `/api/entreprises/3` | 404 | Ressource introuvable |
+| 07 | POST `/api/entreprises` sans raison sociale | 400 | Message par champ |
+| 08 | POST `/api/stages/3/demarrage` | 422 | Règle métier : encadrant obligatoire |
+| 09 | GET `/api/statistiques` | 200 | Tableau de bord |
+| 11, 12 | GET `/api/moi/stages`, POST `/api/etapes/2/validation` | 200 | Actions de l'enseignant |
+| 13 | GET `/api/etudiants` par un enseignant | 403 | Rôle non autorisé |
+| 15, 16 | POST `/api/stages/1/avancements`, GET `/api/stages/1/progression` | 201, 200 | Actions de l'étudiant |
+| 17, 18 | POST `/api/auth/deconnexion`, GET `/api/auth/moi` | 204, 401 | Fin de session |
+
+Les requêtes 05 et 17 envoient l'en-tête `Connection: close` : sans lui, ARC attend 60 secondes avant d'afficher une
+réponse sans contenu. Le serveur, lui, répond immédiatement.
+
 ## Pour les autres membres
 
 - **Membre 1 (Thymeleaf).** L'adresse `/` est libre et l'intercepteur ne concerne que `/api/**` : les pages MVC

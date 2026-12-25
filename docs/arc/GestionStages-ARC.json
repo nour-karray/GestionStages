@@ -1,0 +1,576 @@
+{
+  "info": {
+    "_postman_id": "5b0f6f0e-6d6b-4a53-9c1e-2f6a4c1d7e10",
+    "name": "GestionStages - API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Connexion administrateur (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/auth/connexion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "connexion"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"motDePasse\": \"0000\"\n}"
+        }
+      },
+      "response": [],
+      "id": "290ffd0a-ce0c-5b61-b04d-803fd2bf5715",
+      "_postman_id": "290ffd0a-ce0c-5b61-b04d-803fd2bf5715"
+    },
+    {
+      "name": "02 Lister les étudiants (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/etudiants",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "etudiants"
+          ]
+        }
+      },
+      "response": [],
+      "id": "76cfa804-5f37-518f-96d5-48f4fd64980b",
+      "_postman_id": "76cfa804-5f37-518f-96d5-48f4fd64980b"
+    },
+    {
+      "name": "03 Créer une entreprise (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/entreprises",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "entreprises"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"raisonSociale\": \"Entreprise ARC\",\n  \"secteurActivite\": \"Informatique\",\n  \"email\": \"contact@arc.example\"\n}"
+        }
+      },
+      "response": [],
+      "id": "e0beef74-f3a9-5b7d-88a9-0023478ecd5e",
+      "_postman_id": "e0beef74-f3a9-5b7d-88a9-0023478ecd5e"
+    },
+    {
+      "name": "04 Modifier une entreprise (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/entreprises/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "entreprises",
+            "3"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"raisonSociale\": \"Entreprise ARC modifiée\",\n  \"secteurActivite\": \"Conseil\"\n}"
+        }
+      },
+      "response": [],
+      "id": "bf6b49bd-04e4-5c95-94a8-96c7db5dcd97",
+      "_postman_id": "bf6b49bd-04e4-5c95-94a8-96c7db5dcd97"
+    },
+    {
+      "name": "05 Supprimer une entreprise (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Connection",
+            "value": "close"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/entreprises/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "entreprises",
+            "3"
+          ]
+        }
+      },
+      "response": [],
+      "id": "a5a38d3f-8a20-5fc2-9afe-197368e5703a",
+      "_postman_id": "a5a38d3f-8a20-5fc2-9afe-197368e5703a"
+    },
+    {
+      "name": "06 Entreprise introuvable (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/entreprises/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "entreprises",
+            "3"
+          ]
+        }
+      },
+      "response": [],
+      "id": "a73023de-2078-5934-bb90-f1b56ac0b7f9",
+      "_postman_id": "a73023de-2078-5934-bb90-f1b56ac0b7f9"
+    },
+    {
+      "name": "07 Champ invalide (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/entreprises",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "entreprises"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"raisonSociale\": \"\"\n}"
+        }
+      },
+      "response": [],
+      "id": "ee1b605b-3ab4-568b-9e77-3e54817d65d8",
+      "_postman_id": "ee1b605b-3ab4-568b-9e77-3e54817d65d8"
+    },
+    {
+      "name": "08 Démarrer sans encadrant (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/stages/3/demarrage",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "stages",
+            "3",
+            "demarrage"
+          ]
+        }
+      },
+      "response": [],
+      "id": "b23a86dc-1866-598e-9696-f2ac3820bd60",
+      "_postman_id": "b23a86dc-1866-598e-9696-f2ac3820bd60"
+    },
+    {
+      "name": "09 Statistiques (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/statistiques",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "statistiques"
+          ]
+        }
+      },
+      "response": [],
+      "id": "1a725495-7004-5577-8bf5-fafd5dd61580",
+      "_postman_id": "1a725495-7004-5577-8bf5-fafd5dd61580"
+    },
+    {
+      "name": "10 Connexion enseignant (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/auth/connexion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "connexion"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"enseignant@gmail.com\",\n  \"motDePasse\": \"0000\"\n}"
+        }
+      },
+      "response": [],
+      "id": "57700507-0219-501e-a16b-6c0626f3cd92",
+      "_postman_id": "57700507-0219-501e-a16b-6c0626f3cd92"
+    },
+    {
+      "name": "11 Mes stages encadrés (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/moi/stages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "moi",
+            "stages"
+          ]
+        }
+      },
+      "response": [],
+      "id": "1229d3e8-2770-559b-9467-70975169d758",
+      "_postman_id": "1229d3e8-2770-559b-9467-70975169d758"
+    },
+    {
+      "name": "12 Valider une étape (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/etapes/2/validation",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "etapes",
+            "2",
+            "validation"
+          ]
+        }
+      },
+      "response": [],
+      "id": "593fba1d-2441-5317-92e2-53e20f37a490",
+      "_postman_id": "593fba1d-2441-5317-92e2-53e20f37a490"
+    },
+    {
+      "name": "13 Rôle non autorisé (403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/etudiants",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "etudiants"
+          ]
+        }
+      },
+      "response": [],
+      "id": "15d8a2af-0427-5b44-8c33-45c41f25fe53",
+      "_postman_id": "15d8a2af-0427-5b44-8c33-45c41f25fe53"
+    },
+    {
+      "name": "14 Connexion étudiant (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/auth/connexion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "connexion"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"etudiant@gmail.com\",\n  \"motDePasse\": \"0000\"\n}"
+        }
+      },
+      "response": [],
+      "id": "b89dd3bf-0b41-5e8d-87f2-a59905479b96",
+      "_postman_id": "b89dd3bf-0b41-5e8d-87f2-a59905479b96"
+    },
+    {
+      "name": "15 Déclarer un avancement (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/stages/1/avancements",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "stages",
+            "1",
+            "avancements"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Conception validée\",\n  \"pourcentage\": 50\n}"
+        }
+      },
+      "response": [],
+      "id": "9c949f10-f05f-528a-b145-345f5b51cc4f",
+      "_postman_id": "9c949f10-f05f-528a-b145-345f5b51cc4f"
+    },
+    {
+      "name": "16 Progression du stage (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/stages/1/progression",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "stages",
+            "1",
+            "progression"
+          ]
+        }
+      },
+      "response": [],
+      "id": "ec0d9392-433e-5889-a57d-398fade321c4",
+      "_postman_id": "ec0d9392-433e-5889-a57d-398fade321c4"
+    },
+    {
+      "name": "17 Déconnexion (204)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Connection",
+            "value": "close"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/auth/deconnexion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "deconnexion"
+          ]
+        }
+      },
+      "response": [],
+      "id": "a106b172-b6bd-5590-ab7e-5583b03615fc",
+      "_postman_id": "a106b172-b6bd-5590-ab7e-5583b03615fc"
+    },
+    {
+      "name": "18 Sans connexion (401)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/auth/moi",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "moi"
+          ]
+        }
+      },
+      "response": [],
+      "id": "d6474901-8c25-5f68-9353-901fb5a8f09d",
+      "_postman_id": "d6474901-8c25-5f68-9353-901fb5a8f09d"
+    }
+  ]
+}
