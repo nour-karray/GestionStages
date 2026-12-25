@@ -18,6 +18,8 @@ Sous `src/main/java/tn/iit/gestionstages/`, les packages sont organisés ainsi
 - `model` contient les entités et énumérations.
 - `repository` contient les interfaces Spring Data.
 - `service` et `service/impl` contiennent les contrats et règles métier.
+- `rest` contient les contrôleurs REST et `dto` les objets échangés en JSON.
+- `securite` contrôle la session et les rôles de l'API.
 - `exception` et `config` regroupent les exceptions et la configuration.
 
 Les sous-types d'Utilisateur sont Étudiant, Enseignant et Administrateur, avec une stratégie d'héritage JOINED. Un stage appartient à un étudiant et une entreprise et peut avoir un enseignant encadrant. Les étapes, réunions, avancements, livrables et observations sont liés au stage. Le détail des relations figure dans [le modèle relationnel](docs/modele-relationnel.md).
@@ -64,6 +66,8 @@ La première commande exécute la suite ordinaire. Le profil `tests-mysql` lance
 
 ## État actuel
 
-Le dépôt contient les modèles, repositories, services et tests. Aucun contrôleur applicatif ni interface web n'est présent. Les routes HTTP, DTO et mécanismes d'authentification restent à intégrer. La racine HTTP peut donc répondre 404.
+Le dépôt contient les modèles, repositories, services, l'API REST sous `/api`, l'interface CSR sous http://localhost:8080/app et les tests. Les pages Thymeleaf (SSR) restent à intégrer : la racine HTTP peut donc répondre 404.
+
+Le profil `demo` charge des comptes et un stage fictifs. Voir [la partie membre 2](docs/PARTIE-MEMBRE2.md) pour les comptes, les points d'accès et les choix de conception.
 
 Consulter [les règles métier](docs/regles-metier.md) et [le suivi de la partie membre 3](docs/PARTIE-MEMBRE3.md) pour les choix et limites d'intégration.
