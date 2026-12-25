@@ -1,5 +1,5 @@
 import { api } from '../api/api.js';
-import { options, TYPES_STAGE } from '../utils/format.js';
+import { options } from '../utils/referentiel.js';
 
 const CHOISIR = { valeur: '', texte: 'Choisir…' };
 
@@ -18,8 +18,8 @@ export async function champsStage(stage) {
         ...(stage ? [] : [champEtudiant]),
         { nom: 'entrepriseId', libelle: 'Entreprise', type: 'select', requis: true, valeur: stage?.entreprise.id,
             options: [CHOISIR, ...entreprises.map((e) => ({ valeur: e.id, texte: e.raisonSociale }))] },
-        { nom: 'typeStage', libelle: 'Type', type: 'select', requis: true, valeur: stage?.typeStage ?? 'PFE',
-            options: options(TYPES_STAGE) },
+        { nom: 'typeStage', libelle: 'Type', type: 'select', requis: true, valeur: stage?.typeStage,
+            options: [CHOISIR, ...options('typesStage')] },
         { nom: 'dateDebut', libelle: 'Date de début', type: 'date', requis: true, valeur: stage?.dateDebut },
         { nom: 'dateFin', libelle: 'Date de fin', type: 'date', requis: true, valeur: stage?.dateFin }
     ];

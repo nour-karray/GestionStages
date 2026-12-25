@@ -35,6 +35,8 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import tn.iit.gestionstages.model.Administrateur;
+import tn.iit.gestionstages.model.StatutStage;
+import tn.iit.gestionstages.model.TypeStage;
 import tn.iit.gestionstages.repository.UtilisateurRepository;
 
 /**
@@ -287,6 +289,17 @@ class ApiRestTest {
                 .andExpect(jsonPath("$.stagesSansEncadrant").value(greaterThanOrEqualTo(1)))
                 .andExpect(jsonPath("$.stagesParStatut.EN_ATTENTE").value(greaterThanOrEqualTo(1)))
                 .andExpect(jsonPath("$.stagesParType.PFE").value(greaterThanOrEqualTo(1)));
+    }
+
+    @Test
+    void fournitLesListesDeValeursAvecLeursLibelles() throws Exception {
+        mvc.perform(get("/api/referentiels")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/referentiels").session(admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statutsStage", hasSize(StatutStage.values().length)))
+                .andExpect(jsonPath("$.typesStage", hasSize(TypeStage.values().length)))
+                .andExpect(jsonPath("$.statutsEtape[0].valeur").value("A_FAIRE"))
+                .andExpect(jsonPath("$.statutsEtape[0].texte").value("À faire"));
     }
 
     // ===== Interface CSR (ses fichiers sont générés par Vite, absents tant que npm run build n'a pas été lancé) =====

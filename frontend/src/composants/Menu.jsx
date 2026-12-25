@@ -1,7 +1,7 @@
 import { LogOut } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useSession } from '../contextes/SessionContext.jsx';
-import { libelle } from '../utils/format.js';
+import { libelle } from '../utils/referentiel.js';
 import { BoutonAction } from './Boutons.jsx';
 import { Marque } from './Logo.jsx';
 

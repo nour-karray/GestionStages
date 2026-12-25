@@ -5,10 +5,9 @@ import { Entete, Statut } from '../composants/Affichage.jsx';
 import { Pastilles } from '../composants/Filtres.jsx';
 import Liste from '../composants/ListePaginee.jsx';
 import { useSession } from '../contextes/SessionContext.jsx';
-import { dateHeure, options, STATUTS_STAGE } from '../utils/format.js';
+import { dateHeure } from '../utils/format.js';
+import { options } from '../utils/referentiel.js';
 import { COLONNES_STAGE as C } from './colonnesStage.jsx';
-
-const FILTRES = [{ valeur: '', texte: 'Tous' }, ...options(STATUTS_STAGE)];
 
 export function MesStages() {
     const enseignant = useSession().utilisateur.role === 'ENSEIGNANT';
@@ -18,7 +17,8 @@ export function MesStages() {
             <Entete titre={enseignant ? 'Stages encadrés' : 'Mes stages'}
                     sousTitre="Ouvrez un stage pour consulter ses étapes, réunions, livrables et observations." />
             <div className="filtres">
-                <Pastilles libelle="Filtrer par statut" options={FILTRES} valeur={statut} changer={setStatut} />
+                <Pastilles libelle="Filtrer par statut" valeur={statut} changer={setStatut}
+                           options={[{ valeur: '', texte: 'Tous' }, ...options('statutsStage')]} />
             </div>
             <Liste chemin="/moi/stages" parametres={{ statut }}
                    colonnes={[C.sujet, enseignant ? C.etudiant : C.encadrant, C.entreprise, C.type, C.periode, C.statut]}

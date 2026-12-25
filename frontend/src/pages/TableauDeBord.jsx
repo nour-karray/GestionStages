@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/api.js';
 import { Entete, Erreur, Panneau, Vide, Vignette } from '../composants/Affichage.jsx';
 import { useChargement } from '../hooks/useChargement.js';
-import { libelle } from '../utils/format.js';
+import { libelle } from '../utils/referentiel.js';
 
 const chargerStatistiques = () => api.get('/statistiques');
 

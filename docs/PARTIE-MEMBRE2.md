@@ -4,13 +4,13 @@
 
 | Paquetage ou dossier | Rôle |
 |---|---|
-| `rest` | 12 contrôleurs REST et `GestionErreursRest` (exceptions vers codes HTTP) |
+| `rest` | 13 contrôleurs REST et `GestionErreursRest` (exceptions vers codes HTTP) |
 | `dto` | Records d'entrée (`...Requete`, validés) et de sortie (`...Dto`) |
 | `securite` | Rôles, utilisateur en session, `SessionInterceptor` |
 | `service` | `AuthentificationService` (connexion), ajouté car aucun service ne la couvrait |
 | `config` | `WebConfig`, `InitialisationAdmin`, `DonneesDemo` (profil `demo`) |
 | `frontend` | Interface CSR en React + Vite |
-| `ApiRestTest` | 16 tests de l'API, du contrôleur à la base H2 |
+| `ApiRestTest` | 17 tests de l'API, du contrôleur à la base H2 |
 
 ## Essayer
 
@@ -25,8 +25,7 @@ mvn spring-boot:run
 ```
 
 Pour modifier l'interface avec rechargement immédiat, laisser Spring Boot tourner et lancer, dans un
-second terminal, `npm --prefix frontend run dev`, puis ouvrir http://localhost:5173/app/. Dans ce mode, la page
-de connexion propose un accès rapide aux comptes de démonstration (`frontend/.env.development`).
+second terminal, `npm --prefix frontend run dev`, puis ouvrir http://localhost:5173/app/.
 
 Interface : http://localhost:8080/app. Comptes fictifs, mot de passe `0000` :
 `admin@gmail.com`, `enseignant@gmail.com` (enseignant), `etudiant@gmail.com` (étudiant).
@@ -40,6 +39,8 @@ le compte administrateur est alors créé, et il crée les autres comptes depuis
   cours) et il est construit dans le navigateur à partir du JSON de l'API.
 - **Une seule origine, sans CORS.** En développement, le proxy de Vite transmet `/api` à Spring Boot. En
   production, `npm run build` place les fichiers dans `static/app` et Spring Boot les sert dans le même jar.
+- **Aucune donnée en dur dans React.** Les données viennent de la base et les listes de valeurs des énumérations
+  Java, par `/api/referentiels`. Les libellés sont dans `messages.properties`.
 - **HashRouter.** Les adresses sont de la forme `/app/#/stages/3` : le serveur n'a qu'une page à fournir.
 - **DTO.** Les entités ne sont jamais sérialisées : le hash du mot de passe ne sort pas, et les relations
   bidirectionnelles (Stage, Etudiant) ne créent pas de boucle JSON.
@@ -109,6 +110,7 @@ A = administrateur, P = enseignant, E = étudiant. Les listes acceptent `page` e
 | GET `/api/stages/{id}/observations` ; POST | A P E ; P | Lister ; ajouter |
 | GET `/api/livrables/{id}`, `/api/observations/{id}` | A P E | Consulter |
 | GET `/api/etapes/{id}/livrables`, `/api/etapes/{id}/observations` | A P E | Suivi d'une étape |
+| GET `/api/referentiels` | A P E | Statuts, types, rôles et critères avec leurs libellés |
 | GET `/api/statistiques` | A | Totaux, répartition par statut et par type |
 
 P et E n'accèdent qu'aux stages qui les concernent.

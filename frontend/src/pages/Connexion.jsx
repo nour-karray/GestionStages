@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, CircleCheck, KeyRound, TrendingUp } from 'lucide-react';
+import { CalendarDays, FileText, ListChecks, KeyRound } from 'lucide-react';
 import { useState } from 'react';
 import { Erreur, Vignette } from '../composants/Affichage.jsx';
 import Champ from '../composants/Champ.jsx';
@@ -9,13 +9,6 @@ const EMAIL = { nom: 'email', libelle: 'Email', type: 'email', requis: true, aut
 const MOT_DE_PASSE = { nom: 'motDePasse', libelle: 'Mot de passe', type: 'password', requis: true,
     autocomplete: 'current-password' };
 
-// Comptes fictifs du profil "demo", proposés en développement seulement (voir .env.development)
-const COMPTES_DEMO = import.meta.env.VITE_ACCES_RAPIDE === 'true' ? [
-    { nom: 'Administrateur', email: 'admin@gmail.com', motDePasse: '0000' },
-    { nom: 'Enseignant', email: 'enseignant@gmail.com', motDePasse: '0000' },
-    { nom: 'Étudiant', email: 'etudiant@gmail.com', motDePasse: '0000' }
-] : [];
-
 export default function Connexion() {
     const { connecter } = useSession();
     const [email, setEmail] = useState('');
@@ -23,20 +16,16 @@ export default function Connexion() {
     const [erreur, setErreur] = useState('');
     const [enCours, setEnCours] = useState(false);
 
-    async function ouvrirSession(emailSaisi, motDePasseSaisi) {
+    async function soumettre(evenement) {
+        evenement.preventDefault();
         setErreur('');
         setEnCours(true);
         try {
-            await connecter(emailSaisi, motDePasseSaisi);
+            await connecter(email, motDePasse);
         } catch (e) {
             setErreur(e.message);
             setEnCours(false);
         }
-    }
-
-    function soumettre(evenement) {
-        evenement.preventDefault();
-        ouvrirSession(email, motDePasse);
     }
 
     return (
@@ -55,19 +44,6 @@ export default function Connexion() {
                             <KeyRound className="icone" />Se connecter
                         </button>
                     </form>
-                    {COMPTES_DEMO.length > 0 && (
-                        <div className="acces-rapide">
-                            <p>Accès rapide aux comptes de démonstration</p>
-                            <div>
-                                {COMPTES_DEMO.map((c) => (
-                                    <button key={c.email} type="button" className="bouton" disabled={enCours}
-                                            onClick={() => ouvrirSession(c.email, c.motDePasse)}>
-                                        {c.nom}<ArrowRight className="icone" />
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </div>
             </div>
         </main>
@@ -86,16 +62,16 @@ function Presentation() {
                 <span className="orbite" /><span className="orbite interne" />
                 <Embleme />
                 <div className="flottante">
-                    <Vignette Icone={CircleCheck} couleur="vert" />
-                    <span><strong>Conception UML</strong><small>Étape validée</small></span>
+                    <Vignette Icone={ListChecks} couleur="vert" />
+                    <span><strong>Étapes</strong><small>Validées par l'encadrant</small></span>
                 </div>
                 <div className="flottante">
                     <Vignette Icone={CalendarDays} couleur="ciel" />
-                    <span><strong>Revue de conception</strong><small>Réunion planifiée</small></span>
+                    <span><strong>Réunions</strong><small>Planifiées et suivies</small></span>
                 </div>
                 <div className="flottante">
-                    <Vignette Icone={TrendingUp} />
-                    <span><strong>45 % réalisé</strong><small>Avancement déclaré</small></span>
+                    <Vignette Icone={FileText} />
+                    <span><strong>Livrables</strong><small>Déposés par l'étudiant</small></span>
                 </div>
             </div>
         </div>

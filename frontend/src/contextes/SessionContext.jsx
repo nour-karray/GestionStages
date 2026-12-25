@@ -1,9 +1,16 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/api.js';
+import { definirReferentiel } from '../utils/referentiel.js';
 import { useNotifier } from './NotificationContext.jsx';
 
 const SessionContext = createContext(null);
+
+// Les listes de valeurs sont chargées avant d'afficher les pages qui les utilisent
+async function avecReferentiel(utilisateur) {
+    definirReferentiel(await api.get('/referentiels'));
+    return utilisateur;
+}
 
 // Utilisateur connecté, partagé par toute l'application. La session elle-même est gérée par Spring Boot.
 export function SessionProvider({ children }) {
@@ -15,6 +22,7 @@ export function SessionProvider({ children }) {
     // Au démarrage : une session est-elle déjà ouverte ?
     useEffect(() => {
         api.get('/auth/moi')
+            .then(avecReferentiel)
             .then(setUtilisateur)
             .catch((erreur) => {
                 if (erreur.statut !== 401) {
@@ -38,7 +46,8 @@ export function SessionProvider({ children }) {
     }, [utilisateur, notifier]);
 
     async function connecter(email, motDePasse) {
-        setUtilisateur(await api.post('/auth/connexion', { email, motDePasse }));
+        const connecte = await api.post('/auth/connexion', { email, motDePasse });
+        setUtilisateur(await avecReferentiel(connecte));
     }
 
     async function deconnecter() {

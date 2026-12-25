@@ -30,7 +30,6 @@ src/main/resources/static/app/
 .env
 .env.*
 !.env.example
-!frontend/.env.development
 
 # Fichiers système
 .DS_Store

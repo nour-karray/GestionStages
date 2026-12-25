@@ -1,5 +1,5 @@
 // Petits composants d'affichage, sans état.
-import { libelle } from '../utils/format.js';
+import { libelle } from '../utils/referentiel.js';
 
 export const Statut = ({ code }) => <span className={'statut statut-' + code.toLowerCase()}>{libelle(code)}</span>;
 

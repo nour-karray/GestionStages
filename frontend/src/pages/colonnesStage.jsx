@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Statut } from '../composants/Affichage.jsx';
-import { date, libelle } from '../utils/format.js';
+import { date } from '../utils/format.js';
+import { libelle } from '../utils/referentiel.js';
 
 // Colonnes communes aux listes de stages des trois rôles
 export const COLONNES_STAGE = {

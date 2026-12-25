@@ -1,5 +1,6 @@
 import { Statut } from '../../composants/Affichage.jsx';
-import { date, libelle } from '../../utils/format.js';
+import { date } from '../../utils/format.js';
+import { libelle } from '../../utils/referentiel.js';
 
 export default function Fiche({ stage, progression }) {
     return (
