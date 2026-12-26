@@ -95,6 +95,8 @@ small, .meta { color: var(--discret); font-size: .82rem; }
 
 .compte { display: flex; align-items: center; gap: .5rem; padding: .25rem .4rem; background: var(--surface); border: 1px solid var(--ligne); border-radius: 999px; box-shadow: 0 1px 2px rgb(15 23 42 / 5%); }
 .compte .nom { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 700; }
+.lien-profil { display: flex; align-items: center; gap: .5rem; color: inherit; text-decoration: none; border-radius: 999px; }
+.lien-profil:hover .nom { color: var(--indigo-fonce); }
 .avatar { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; flex-shrink: 0; border-radius: 50%; color: #fff; font-size: .78rem; font-weight: 700; }
 .role-administrateur .avatar { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
 .role-enseignant .avatar { background: linear-gradient(135deg, #0284c7, #0891b2); }
@@ -221,9 +223,9 @@ td .actions { flex-wrap: nowrap; }
 .barre-valeur { display: block; height: 100%; border-radius: 999px; background: var(--degrade); }
 
 /* ===== Détail d'un stage ===== */
-.fiche dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem 1.25rem; margin: 0; }
-.fiche dt { color: var(--discret); font-size: .8rem; }
-.fiche dd { margin: .1rem 0 0; font-weight: 600; }
+.fiche dl, .infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem 1.25rem; margin: 0; }
+.fiche dt, .infos dt { color: var(--discret); font-size: .8rem; }
+.fiche dd, .infos dd { margin: .1rem 0 0; font-weight: 600; }
 .jauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 1.1rem; }
 .jauges label { padding: .8rem 1rem; background: var(--fond); border: 1px solid var(--ligne); border-radius: 1rem; font-size: .85rem; font-weight: 600; }
 progress { appearance: none; display: block; width: 100%; height: .55rem; margin-top: .5rem; border: 0; border-radius: 999px; background: var(--ligne); overflow: hidden; }

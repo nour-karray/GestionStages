@@ -19,9 +19,11 @@ export default function Menu({ pages }) {
                     <Liens pages={pages} />
                 </nav>
                 <div className={'compte role-' + utilisateur.role.toLowerCase()}>
-                    <span className="avatar" aria-hidden="true">{utilisateur.prenom[0]}</span>
-                    <span className="nom">{utilisateur.prenom} {utilisateur.nom}</span>
-                    <span className="badge">{libelle(utilisateur.role)}</span>
+                    <Link className="lien-profil" to="/profil" title="Mon profil" aria-label="Mon profil">
+                        <span className="avatar" aria-hidden="true">{utilisateur.prenom[0]}</span>
+                        <span className="nom">{utilisateur.prenom} {utilisateur.nom}</span>
+                        <span className="badge">{libelle(utilisateur.role)}</span>
+                    </Link>
                     <BoutonAction action={deconnecter} classe="rond" etiquette="Se déconnecter"><LogOut className="icone" /></BoutonAction>
                 </div>
             </header>

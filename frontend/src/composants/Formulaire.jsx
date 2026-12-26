@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Champ from './Champ.jsx';
 import { Erreur } from './Affichage.jsx';
 
-// Formulaire décrit par une liste de champs. Les erreurs de validation de l'API s'affichent sous chaque champ.
+// Formulaire décrit par une liste de champs, dans une fenêtre (avec "fermer") ou directement dans une page. Les erreurs de validation de l'API s'affichent sous chaque champ.
 export default function Formulaire({ champs, libelleAction, envoyer, fermer }) {
     const [valeurs, setValeurs] = useState(() =>
         Object.fromEntries(champs.map((c) => [c.nom, String(c.valeur ?? '')])));
@@ -38,7 +38,7 @@ export default function Formulaire({ champs, libelleAction, envoyer, fermer }) {
             ))}
             <Erreur message={message} />
             <div className="actions fin">
-                <button type="button" className="bouton" onClick={fermer}>Fermer</button>
+                {fermer && <button type="button" className="bouton" onClick={fermer}>Fermer</button>}
                 <button type="submit" className="bouton principal" disabled={enCours}>{libelleAction}</button>
             </div>
         </form>

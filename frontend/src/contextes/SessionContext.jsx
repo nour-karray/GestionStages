@@ -50,6 +50,11 @@ export function SessionProvider({ children }) {
         setUtilisateur(await avecReferentiel(connecte));
     }
 
+    // Après une modification du profil : le nom affiché dans la barre change aussitôt
+    const actualiser = (profil) => setUtilisateur((ancien) => ({
+        ...ancien, nom: profil.nom, prenom: profil.prenom, email: profil.email
+    }));
+
     async function deconnecter() {
         await api.post('/auth/deconnexion');
         setUtilisateur(null);
@@ -57,7 +62,7 @@ export function SessionProvider({ children }) {
     }
 
     return (
-        <SessionContext.Provider value={{ utilisateur, chargement, connecter, deconnecter }}>
+        <SessionContext.Provider value={{ utilisateur, chargement, connecter, deconnecter, actualiser }}>
             {children}
         </SessionContext.Provider>
     );

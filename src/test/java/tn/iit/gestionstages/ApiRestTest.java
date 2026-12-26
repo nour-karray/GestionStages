@@ -173,6 +173,55 @@ class ApiRestTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.taille").value(100));
     }
 
+    // ===== Profil =====
+
+    @Test
+    void modifieSonProfilSansToucherAuxChampsAdministratifs() throws Exception {
+        int id = creerEtudiant("a");
+        MockHttpSession etudiant = connecter(emailEtudiant("a"));
+        String nouvelEmail = "nouveau" + n + "@iit.tn";
+
+        // Le matricule envoyé en plus est ignoré : il n'existe pas dans ProfilRequete
+        mvc.perform(json(put("/api/profil"), "{\"nom\":\"Nouveau\",\"prenom\":\"Nom\",\"email\":\"" + nouvelEmail
+                + "\",\"telephone\":\"20111222\",\"matricule\":\"PIRATE\"}").session(etudiant))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(id))
+                .andExpect(jsonPath("$.telephone").value("20111222"))
+                .andExpect(jsonPath("$.matricule").value("M-a" + n))
+                .andExpect(content().string(not(containsString("$2a$"))));
+        mvc.perform(get("/api/auth/moi").session(etudiant)).andExpect(jsonPath("$.nom").value("Nouveau"));
+        connecter(nouvelEmail);
+    }
+
+    @Test
+    void refuseUnProfilInvalideOuUnEmailDejaPris() throws Exception {
+        String debut = "{\"nom\":\"Admin\",\"prenom\":\"Test\",\"email\":\"";
+        creerEtudiant("a");
+        mvc.perform(get("/api/profil")).andExpect(status().isUnauthorized());
+        mvc.perform(json(put("/api/profil"), debut + "pas-un-email\"}").session(admin))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.champs.email").exists());
+        mvc.perform(json(put("/api/profil"), debut + emailEtudiant("a") + "\"}").session(admin))
+                .andExpect(status().isConflict());
+        mvc.perform(json(put("/api/profil"), debut + "admin" + n + "@iit.tn\",\"fonction\":\"Directeur\"}").session(admin))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.fonction").value("Directeur"));
+    }
+
+    @Test
+    void changeSonMotDePasseEnDonnantLActuel() throws Exception {
+        creerEtudiant("a");
+        MockHttpSession etudiant = connecter(emailEtudiant("a"));
+        mvc.perform(json(put("/api/profil/mot-de-passe"), motsDePasse("mauvais", "nouveau123")).session(etudiant))
+                .andExpect(status().isUnprocessableEntity());
+        mvc.perform(json(put("/api/profil/mot-de-passe"), motsDePasse(MOT_DE_PASSE, "court")).session(etudiant))
+                .andExpect(status().isUnprocessableEntity());
+        mvc.perform(json(put("/api/profil/mot-de-passe"), motsDePasse(MOT_DE_PASSE, "nouveau123")).session(etudiant))
+                .andExpect(status().isNoContent());
+        mvc.perform(json(post("/api/auth/connexion"), identifiants(emailEtudiant("a"), MOT_DE_PASSE)))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(json(post("/api/auth/connexion"), identifiants(emailEtudiant("a"), "nouveau123")))
+                .andExpect(status().isOk());
+    }
+
     // ===== Scénario complet d'un stage =====
 
     @Test
@@ -326,6 +375,10 @@ class ApiRestTest {
 
     private String identifiants(String email, String motDePasse) {
         return "{\"email\":\"" + email + "\",\"motDePasse\":\"" + motDePasse + "\"}";
+    }
+
+    private String motsDePasse(String actuel, String nouveau) {
+        return "{\"motDePasseActuel\":\"" + actuel + "\",\"nouveauMotDePasse\":\"" + nouveau + "\"}";
     }
 
     private int id(ResultActions resultat) throws Exception {

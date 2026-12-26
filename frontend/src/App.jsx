@@ -5,6 +5,7 @@ import { useSession } from './contextes/SessionContext.jsx';
 import Connexion from './pages/Connexion.jsx';
 import { Enseignants, Entreprises, Etudiants } from './pages/Gestion.jsx';
 import { MesEtudiants, MesReunions, MesStages } from './pages/MonEspace.jsx';
+import Profil from './pages/Profil.jsx';
 import Stages from './pages/Stages.jsx';
 import TableauDeBord from './pages/TableauDeBord.jsx';
 import DetailStage from './pages/stage/DetailStage.jsx';
@@ -45,6 +46,7 @@ export default function App() {
                 <Routes>
                     {pages.map((p) => <Route key={p.chemin} path={p.chemin} element={p.page} />)}
                     <Route path="/stages/:id" element={<DetailStage />} />
+                    <Route path="/profil" element={<Profil />} />
                     <Route path="*" element={<PageIntrouvable />} />
                 </Routes>
             </main>

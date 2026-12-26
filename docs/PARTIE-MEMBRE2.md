@@ -4,13 +4,13 @@
 
 | Paquetage ou dossier | Rôle |
 |---|---|
-| `rest` | 13 contrôleurs REST et `GestionErreursRest` (exceptions vers codes HTTP) |
+| `rest` | 14 contrôleurs REST et `GestionErreursRest` (exceptions vers codes HTTP) |
 | `dto` | Records d'entrée (`...Requete`, validés) et de sortie (`...Dto`) |
 | `securite` | Rôles, utilisateur en session, `SessionInterceptor` |
-| `service` | `AuthentificationService` (connexion), ajouté car aucun service ne la couvrait |
+| `service` | `AuthentificationService` (connexion) et `ProfilService`, ajoutés car aucun service ne les couvrait |
 | `config` | `WebConfig`, `InitialisationAdmin`, `DonneesDemo` (profil `demo`) |
 | `frontend` | Interface CSR en React + Vite |
-| `ApiRestTest` | 17 tests de l'API, du contrôleur à la base H2 |
+| `ApiRestTest` | 20 tests de l'API, du contrôleur à la base H2 |
 
 ## Essayer
 
@@ -50,6 +50,8 @@ le compte administrateur est alors créé, et il crée les autres comptes depuis
   peuvent partager cette session avec l'attribut `UtilisateurConnecte.CLE_SESSION`.
 - **Droits à deux niveaux.** `@RolesAutorises` contrôle le rôle ; `ControleAcces` (service) contrôle le lien
   avec le stage.
+- **Profil.** L'utilisateur modifie son nom, son email, son téléphone ou sa fonction, et son mot de passe. Le matricule,
+  la spécialité, le niveau, le grade et le département restent réservés à l'administrateur.
 - **Affichage sûr.** React insère les données comme texte ; `dangerouslySetInnerHTML` n'est pas utilisé.
 
 ## Lien avec le cours
@@ -87,6 +89,8 @@ A = administrateur, P = enseignant, E = étudiant. Les listes acceptent `page` e
 |---|---|---|
 | POST `/api/auth/connexion`, POST `/api/auth/deconnexion` | tous | Ouvrir, fermer la session |
 | GET `/api/auth/moi` | A P E | Utilisateur connecté |
+| GET, PUT `/api/profil` | A P E | Consulter, modifier son propre profil |
+| PUT `/api/profil/mot-de-passe` | A P E | Changer son mot de passe (l'actuel est exigé) |
 | GET, POST `/api/etudiants` | A | Lister (`mc`, `specialite`, `niveau`), créer |
 | GET, PUT, DELETE `/api/etudiants/{id}` | A | Consulter, modifier, supprimer |
 | PATCH `/api/etudiants/{id}/desactivation` | A | Désactiver le compte |
@@ -160,7 +164,7 @@ réponse sans contenu. Le serveur, lui, répond immédiatement.
   doivent contrôler la session elles-mêmes. `AuthentificationService` peut servir à leur formulaire de connexion.
   `GestionErreursRest` ne traite que les contrôleurs du paquetage `rest`.
 - **Membre 3.** Aucun service, repository ni entité existant n'a été modifié. Il manque une méthode de
-  réactivation d'un compte et une modification du mot de passe ; l'API ne les propose donc pas.
+  réactivation d'un compte ; l'API ne la propose donc pas.
 
 ## Limites
 
