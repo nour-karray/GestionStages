@@ -5,6 +5,10 @@ bin/
 *.tmp
 *.bak
 
+# Interface React : dépendances et résultat de "npm run build"
+frontend/node_modules/
+src/main/resources/static/app/
+
 # IntelliJ IDEA
 .idea/
 *.iml

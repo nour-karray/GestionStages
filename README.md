@@ -11,20 +11,22 @@ Backend académique de gestion et de suivi des stages universitaires. Le projet 
 
 ## Technologies et architecture
 
-Java 17, Spring Boot 3.5.7, Spring Data JPA, Hibernate, MySQL, Maven, Jakarta Validation et BCrypt. Les tests utilisent Spring Boot Test, H2 et Testcontainers pour MySQL. Docker et Docker Compose permettent de lancer l'application et la base.
+Java 17, Spring Boot 3.5.7, Spring Data JPA, Hibernate, MySQL, Maven, Jakarta Validation et BCrypt. Les tests utilisent Spring Boot Test, H2 et Testcontainers pour MySQL. L'interface CSR utilise React et Vite (dossier `frontend`). Docker et Docker Compose permettent de lancer l'application et la base.
 
 Sous `src/main/java/tn/iit/gestionstages/`, les packages sont organisés ainsi
 
 - `model` contient les entités et énumérations.
 - `repository` contient les interfaces Spring Data.
 - `service` et `service/impl` contiennent les contrats et règles métier.
+- `rest` contient les contrôleurs REST et `dto` les objets échangés en JSON.
+- `securite` contrôle la session et les rôles de l'API.
 - `exception` et `config` regroupent les exceptions et la configuration.
 
 Les sous-types d'Utilisateur sont Étudiant, Enseignant et Administrateur, avec une stratégie d'héritage JOINED. Un stage appartient à un étudiant et une entreprise et peut avoir un enseignant encadrant. Les étapes, réunions, avancements, livrables et observations sont liés au stage. Le détail des relations figure dans [le modèle relationnel](docs/modele-relationnel.md).
 
 ## Prérequis
 
-Installer Java 17 et Maven 3.9 ou compatible. Pour un lancement local, disposer d'un serveur MySQL accessible. Docker avec Compose est nécessaire pour le lancement conteneurisé et les tests MySQL.
+Installer Java 17, Maven 3.9 ou compatible et Node.js 22.12 ou plus récent. Pour un lancement local, disposer d'un serveur MySQL accessible. Docker avec Compose est nécessaire pour le lancement conteneurisé et les tests MySQL.
 
 ## Lancement local
 
@@ -34,6 +36,8 @@ Créer la base `gestion_stages` et configurer un compte MySQL autorisé à y acc
 $env:DB_URL = "jdbc:mysql://localhost:3308/gestion_stages?serverTimezone=Africa%2FTunis"
 $env:DB_USERNAME = "votre_utilisateur"
 $env:DB_PASSWORD = Read-Host "Mot de passe MySQL"
+npm --prefix frontend ci
+npm --prefix frontend run build
 mvn spring-boot:run
 ```
 
@@ -64,6 +68,8 @@ La première commande exécute la suite ordinaire. Le profil `tests-mysql` lance
 
 ## État actuel
 
-Le dépôt contient les modèles, repositories, services et tests. Aucun contrôleur applicatif ni interface web n'est présent. Les routes HTTP, DTO et mécanismes d'authentification restent à intégrer. La racine HTTP peut donc répondre 404.
+Le dépôt contient les modèles, repositories, services, l'API REST sous `/api`, l'interface CSR sous http://localhost:8080/app et les tests. Les pages Thymeleaf (SSR) restent à intégrer : la racine HTTP peut donc répondre 404.
+
+Le profil `demo` charge des comptes et un stage fictifs. Voir [la partie membre 2](docs/PARTIE-MEMBRE2.md) pour les comptes, les points d'accès et les choix de conception.
 
 Consulter [les règles métier](docs/regles-metier.md) et [le suivi de la partie membre 3](docs/PARTIE-MEMBRE3.md) pour les choix et limites d'intégration.

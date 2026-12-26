@@ -1,0 +1,34 @@
+@startuml
+title Paquetages de l'API REST et de l'interface CSR
+package "frontend : React (navigateur)" as csr
+package "tn.iit.gestionstages" {
+    package rest
+    package dto
+    package securite
+    package config
+    package service
+    package "service.impl" as impl
+    package repository
+    package model
+    package exception
+}
+csr ..> rest : HTTP / JSON
+rest ..> dto
+rest ..> service
+rest ..> securite
+rest ..> exception
+rest ..> model
+dto ..> model
+securite ..> service
+securite ..> model
+securite ..> exception
+config ..> securite
+config ..> service
+config ..> model
+impl ..|> service
+impl ..> repository
+impl ..> model
+impl ..> exception
+service ..> model
+repository ..> model
+@enduml

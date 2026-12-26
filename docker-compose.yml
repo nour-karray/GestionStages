@@ -33,6 +33,10 @@ services:
       DB_URL: jdbc:mysql://mysql:3306/gestion_stages?serverTimezone=Africa%2FTunis&allowPublicKeyRetrieval=true&useSSL=false
       DB_USERNAME: ${DB_USERNAME:-gestion_app}
       DB_PASSWORD: ${DB_PASSWORD:?Definir DB_PASSWORD dans le fichier .env}
+      # Facultatifs : profil "demo" (données fictives) et premier administrateur
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       TZ: Africa/Tunis
     ports:
       # Port de la machine hôte configurable (APP_PORT dans .env) ; le conteneur écoute toujours sur 8080

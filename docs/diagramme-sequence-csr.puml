@@ -1,0 +1,37 @@
+@startuml
+title Scénario CSR : l'enseignant valide une étape
+actor Enseignant
+participant "Etapes.jsx et DetailStage.jsx\n(composants React)" as Vue
+participant "api.js\n(navigateur)" as Api
+participant SessionInterceptor as Session
+participant EtapeRestController as Rest
+participant EtapeServiceImpl as Service
+participant EtapeRepository as Repo
+database MySQL
+
+Enseignant -> Vue : clic sur « Valider »
+Vue -> Api : api.post('/etapes/5/validation')
+Api -> Session : POST /api/etapes/5/validation (cookie JSESSIONID)
+Session -> Session : connecté, compte actif, rôle ENSEIGNANT ?
+alt session absente ou rôle non autorisé
+    Session --> Api : 401 ou 403 (ErreurDto)
+    Api --> Vue : ErreurApi
+else autorisé
+    Session -> Rest : valider(5, connecte)
+    Rest -> Service : validerEtape(5, connecte.id())
+    Service -> Repo : findById(5)
+    Repo -> MySQL : SELECT
+    MySQL --> Repo : ligne
+    Repo --> Service : Etape
+    Service -> Service : encadrant du stage ?\nétape EN_ATTENTE ?
+    Service -> Repo : save(etape VALIDEE)
+    Repo -> MySQL : UPDATE
+    Service --> Rest : Etape
+    Rest --> Api : 200 EtapeDto (JSON)
+    Api --> Vue : objet JavaScript
+    Vue -> Api : recharger() : relecture du stage (GET)
+    Api --> Vue : données JSON à jour
+    Vue -> Vue : setDonnees() : nouvel état
+Vue --> Enseignant : React met à jour l'écran
+end
+@enduml

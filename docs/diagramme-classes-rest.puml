@@ -1,0 +1,140 @@
+@startuml
+title Couche de présentation REST : contrôleurs et sécurité
+left to right direction
+hide empty members
+skinparam classAttributeIconSize 0
+
+package rest {
+  class AuthRestController <<@RestController>> {
+    +connecter() : UtilisateurConnecte
+    +deconnecter() : void
+    +moi() : UtilisateurConnecte
+  }
+  class AvancementRestController <<@RestController>> {
+    +lister() : PageDto<AvancementDto>
+    +declarer() : AvancementDto
+  }
+  class EnseignantRestController <<@RestController>> {
+    +lister() : PageDto<EnseignantDto>
+    +consulter() : EnseignantDto
+    +ajouter() : ResponseEntity<EnseignantDto>
+    +modifier() : EnseignantDto
+    +desactiver() : void
+    +supprimer() : void
+  }
+  class EntrepriseRestController <<@RestController>> {
+    +lister() : PageDto<EntrepriseDto>
+    +consulter() : EntrepriseDto
+    +ajouter() : ResponseEntity<EntrepriseDto>
+    +modifier() : EntrepriseDto
+    +supprimer() : void
+  }
+  class EtapeRestController <<@RestController>> {
+    +lister() : PageDto<EtapeDto>
+    +consulter() : EtapeDto
+    +ajouter() : ResponseEntity<EtapeDto>
+    +modifier() : EtapeDto
+    +commencer() : EtapeDto
+    +soumettre() : EtapeDto
+    +valider() : EtapeDto
+    +demanderCorrection() : EtapeDto
+  }
+  class EtudiantRestController <<@RestController>> {
+    +lister() : PageDto<EtudiantDto>
+    +consulter() : EtudiantDto
+    +ajouter() : ResponseEntity<EtudiantDto>
+    +modifier() : EtudiantDto
+    +desactiver() : void
+    +supprimer() : void
+  }
+  class LivrableRestController <<@RestController>> {
+    +listerParStage() : PageDto<LivrableDto>
+    +listerParEtape() : PageDto<LivrableDto>
+    +consulter() : LivrableDto
+    +deposer() : ResponseEntity<LivrableDto>
+  }
+  class MonEspaceRestController <<@RestController>> {
+    +mesStages() : PageDto<StageDto>
+    +mesEtudiants() : PageDto<EtudiantDto>
+    +mesReunions() : PageDto<ReunionDto>
+    +mesObservations() : PageDto<ObservationDto>
+  }
+  class ObservationRestController <<@RestController>> {
+    +listerParStage() : PageDto<ObservationDto>
+    +listerParEtape() : PageDto<ObservationDto>
+    +consulter() : ObservationDto
+    +ajouter() : ResponseEntity<ObservationDto>
+  }
+  class ReferentielRestController <<@RestController>> {
+    +consulter() : ReferentielDto
+  }
+  class ReunionRestController <<@RestController>> {
+    +lister() : PageDto<ReunionDto>
+    +consulter() : ReunionDto
+    +planifier() : ResponseEntity<ReunionDto>
+    +modifier() : ReunionDto
+    +annuler() : ReunionDto
+    +enregistrerCompteRendu() : ReunionDto
+  }
+  class StageRestController <<@RestController>> {
+    +lister() : PageDto<StageDto>
+    +consulter() : StageDto
+    +consulterProgression() : ProgressionDto
+    +ajouter() : ResponseEntity<StageDto>
+    +modifier() : StageDto
+    +affecterEncadrant() : StageDto
+    +reaffecterEncadrant() : StageDto
+    +demarrer() : StageDto
+    +terminer() : StageDto
+    +annuler() : StageDto
+  }
+  class StatistiqueRestController <<@RestController>> {
+    +consulter() : StatistiquesDto
+  }
+  class GestionErreursRest <<@RestControllerAdvice>>
+}
+package service {
+  interface AuthentificationService
+  interface AvancementService
+  interface EnseignantService
+  interface EntrepriseService
+  interface EtapeService
+  interface EtudiantService
+  interface LivrableService
+  interface ObservationService
+  interface ReunionService
+  interface StageService
+  interface StatistiqueService
+}
+package securite {
+  class SessionInterceptor <<@Component>>
+  annotation RolesAutorises
+  enum Role {
+    ADMINISTRATEUR
+    ENSEIGNANT
+    ETUDIANT
+  }
+  class UtilisateurConnecte <<record>>
+}
+AuthRestController --> AuthentificationService
+AvancementRestController --> AvancementService
+EnseignantRestController --> EnseignantService
+EntrepriseRestController --> EntrepriseService
+EtapeRestController --> EtapeService
+EtudiantRestController --> EtudiantService
+LivrableRestController --> LivrableService
+MonEspaceRestController --> EtudiantService
+MonEspaceRestController --> ObservationService
+MonEspaceRestController --> ReunionService
+MonEspaceRestController --> StageService
+ObservationRestController --> ObservationService
+ReunionRestController --> ReunionService
+StageRestController --> AvancementService
+StageRestController --> EtapeService
+StageRestController --> StageService
+StatistiqueRestController --> StatistiqueService
+SessionInterceptor --> AuthentificationService
+SessionInterceptor ..> RolesAutorises
+SessionInterceptor ..> UtilisateurConnecte
+UtilisateurConnecte --> Role
+@enduml
