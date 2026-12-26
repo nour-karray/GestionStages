@@ -330,6 +330,24 @@ class ApiRestTest {
     }
 
     @Test
+    void listeLesStagesDUneEntrepriseEtDUnEnseignant() throws Exception {
+        int entreprise = creerEntreprise();
+        int enseignant = creerEnseignant("p");
+        int stage = creerStage(creerEtudiant("a"), entreprise);
+        mvc.perform(get("/api/stages?enseignantId=" + enseignant).session(admin))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(0));
+        mvc.perform(json(post("/api/stages/" + stage + "/encadrant"), "{\"enseignantId\":" + enseignant + "}").session(admin))
+                .andExpect(status().isOk());
+        for (String filtre : new String[] {"entrepriseId=" + entreprise, "enseignantId=" + enseignant}) {
+            mvc.perform(get("/api/stages?" + filtre).session(admin))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalElements").value(1))
+                    .andExpect(jsonPath("$.contenu[0].id").value(stage));
+        }
+        mvc.perform(get("/api/stages?entrepriseId=999999").session(admin)).andExpect(status().isNotFound());
+    }
+
+    @Test
     void fournitLesStatistiquesParStatutEtParType() throws Exception {
         creerStage(creerEtudiant("a"), creerEntreprise());
         mvc.perform(get("/api/statistiques").session(admin))

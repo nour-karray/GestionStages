@@ -1,11 +1,13 @@
 // Gestion des étudiants, des enseignants et des entreprises : même écran, décrit par une configuration.
-import { Pencil, Plus, Trash2, UserX } from 'lucide-react';
+import { Briefcase, Pencil, Plus, Trash2, UserX } from 'lucide-react';
 import { useState } from 'react';
 import { api } from '../api/api.js';
 import { Entete } from '../composants/Affichage.jsx';
 import { BoutonConfirmation, BoutonFormulaire } from '../composants/Boutons.jsx';
+import Fenetre from '../composants/Fenetre.jsx';
 import { Recherche } from '../composants/Filtres.jsx';
 import Liste from '../composants/ListePaginee.jsx';
+import { COLONNES_STAGE as C } from './colonnesStage.jsx';
 
 const nomComplet = (e) => `${e.prenom} ${e.nom}`;
 
@@ -46,6 +48,7 @@ const ETUDIANTS = {
 const ENSEIGNANTS = {
     titre: 'Enseignants', sousTitre: 'Comptes des enseignants encadrants.', chemin: '/enseignants', ajout: 'Ajouter un enseignant', edition: 'Modifier l\'enseignant',
     recherche: 'Nom ou prénom', aucun: 'Aucun enseignant trouvé.', compte: true, nom: nomComplet,
+    filtreStages: 'enseignantId', colonnesStages: [C.sujet, C.etudiant, C.entreprise, C.statut],
     colonnes: [
         { titre: 'Nom', valeur: nomComplet },
         { titre: 'Email', valeur: (e) => e.email },
@@ -62,6 +65,7 @@ const ENSEIGNANTS = {
 const ENTREPRISES = {
     titre: 'Entreprises', sousTitre: 'Entreprises d\'accueil des stagiaires.', chemin: '/entreprises', ajout: 'Ajouter une entreprise', edition: 'Modifier l\'entreprise',
     recherche: 'Raison sociale', aucun: 'Aucune entreprise trouvée.', compte: false, nom: (e) => e.raisonSociale,
+    filtreStages: 'entrepriseId', colonnesStages: [C.sujet, C.etudiant, C.encadrant, C.statut],
     colonnes: [
         { titre: 'Raison sociale', valeur: (e) => e.raisonSociale },
         { titre: 'Secteur', valeur: (e) => e.secteurActivite },
@@ -84,6 +88,8 @@ export const Entreprises = () => <Gestion key="entreprises" config={ENTREPRISES}
 function Gestion({ config }) {
     const [motCle, setMotCle] = useState('');
     const [version, setVersion] = useState(0);
+    // Entreprise ou enseignant dont on affiche les stages
+    const [stagesDe, setStagesDe] = useState(null);
     const recharger = () => setVersion((v) => v + 1);
     const { chemin } = config;
 
@@ -91,6 +97,11 @@ function Gestion({ config }) {
         titre: 'Actions', classe: 'actions',
         valeur: (e) => (
             <div className="actions">
+                {config.filtreStages && (
+                    <button type="button" className="bouton" onClick={() => setStagesDe(e)}>
+                        <Briefcase className="icone" />Stages
+                    </button>
+                )}
                 <BoutonFormulaire titre={config.edition} champs={() => config.champs(e)} libelleAction="Enregistrer"
                                   succes="Modification enregistrée" Icone={Pencil}
                                   envoyer={async (donnees) => { await api.put(`${chemin}/${e.id}`, donnees); recharger(); }}>
@@ -126,6 +137,12 @@ function Gestion({ config }) {
             <div className="filtres"><Recherche libelle={config.recherche} rechercher={setMotCle} /></div>
             <Liste chemin={chemin} parametres={{ mc: motCle }} version={version}
                    colonnes={[...config.colonnes, colonneActions]} messageVide={config.aucun} />
+            {stagesDe && (
+                <Fenetre titre={'Stages : ' + config.nom(stagesDe)} fermer={() => setStagesDe(null)}>
+                    <Liste chemin="/stages" parametres={{ [config.filtreStages]: stagesDe.id }}
+                           colonnes={config.colonnesStages} messageVide="Aucun stage." />
+                </Fenetre>
+            )}
         </>
     );
 }

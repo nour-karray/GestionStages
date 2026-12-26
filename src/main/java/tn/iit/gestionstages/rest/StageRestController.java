@@ -63,6 +63,8 @@ public class StageRestController {
             @RequestParam(required = false) StatutStage statut,
             @RequestParam(required = false) TypeStage type,
             @RequestParam(defaultValue = "false") boolean sansEncadrant,
+            @RequestParam(required = false) Long entrepriseId,
+            @RequestParam(required = false) Long enseignantId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int taille) {
         int limite = PageDto.limiter(taille);
@@ -75,6 +77,10 @@ public class StageRestController {
             resultat = stageService.listerStagesParType(type, page, limite);
         } else if (sansEncadrant) {
             resultat = stageService.listerStagesSansEncadrant(page, limite);
+        } else if (entrepriseId != null) {
+            resultat = stageService.listerStagesParEntreprise(entrepriseId, page, limite);
+        } else if (enseignantId != null) {
+            resultat = stageService.listerStagesParEnseignant(enseignantId, page, limite);
         } else {
             resultat = stageService.listerStages(page, limite);
         }

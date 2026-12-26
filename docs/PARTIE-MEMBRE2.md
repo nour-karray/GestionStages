@@ -10,7 +10,7 @@
 | `service` | `AuthentificationService` (connexion) et `ProfilService`, ajoutés car aucun service ne les couvrait |
 | `config` | `WebConfig`, `InitialisationAdmin`, `DonneesDemo` (profil `demo`) |
 | `frontend` | Interface CSR en React + Vite |
-| `ApiRestTest` | 20 tests de l'API, du contrôleur à la base H2 |
+| `ApiRestTest` | 21 tests de l'API, du contrôleur à la base H2 |
 
 ## Essayer
 
@@ -96,7 +96,7 @@ A = administrateur, P = enseignant, E = étudiant. Les listes acceptent `page` e
 | PATCH `/api/etudiants/{id}/desactivation` | A | Désactiver le compte |
 | Idem `/api/enseignants` | A | Filtres `mc`, `departement`, `actifs` |
 | Idem `/api/entreprises` (sans désactivation) | A | Filtres `mc`, `secteur` |
-| GET, POST `/api/stages` | A | Lister (`mc` et `critere`, `statut`, `type`, `sansEncadrant`), créer |
+| GET, POST `/api/stages` | A | Lister (`mc` et `critere`, `statut`, `type`, `sansEncadrant`, `entrepriseId`, `enseignantId`), créer |
 | PUT `/api/stages/{id}` | A | Modifier |
 | POST `/api/stages/{id}/encadrant` ; PUT | A | Affecter l'encadrant ; le remplacer |
 | POST `/api/stages/{id}/demarrage`, `/fin`, `/annulation` | A | Démarrer, terminer, annuler |
