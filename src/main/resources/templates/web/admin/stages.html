@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Stages</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 mb-0">Stages</h1>
+        <a class="btn btn-primary" th:href="@{/web/admin/stages/nouveau}">Ajouter un stage</a>
+    </div>
+    <form class="d-flex flex-wrap gap-2 mb-3" th:action="@{/web/admin/stages}" method="get" role="search">
+        <select class="form-select w-auto" name="critere" aria-label="Chercher dans">
+            <option th:each="c : ${criteres}" th:value="${c}" th:selected="${c == critere}"
+                    th:text="#{|CritereRecherche.${c}|}">Sujet</option>
+        </select>
+        <input class="form-control w-auto" type="search" name="mc" th:value="${mc}" placeholder="Mot clé" aria-label="Mot clé">
+        <button class="btn btn-outline-primary" type="submit">Chercher</button>
+    </form>
+    <!-- Un seul filtre à la fois -->
+    <ul class="nav nav-pills mb-3" aria-label="Filtres">
+        <li class="nav-item"><a class="nav-link py-1" th:href="@{/web/admin/stages}"
+            th:classappend="${mc == null and statut == null and type == null and !sansEncadrant} ? active">Tous</a></li>
+        <li class="nav-item" th:each="s : ${statuts}"><a class="nav-link py-1" th:href="@{/web/admin/stages(statut=${s})}"
+            th:classappend="${mc == null and s == statut} ? active" th:text="#{|StatutStage.${s}|}">Statut</a></li>
+        <li class="nav-item"><a class="nav-link py-1" th:href="@{/web/admin/stages(sansEncadrant=true)}"
+            th:classappend="${mc == null and sansEncadrant} ? active">Sans encadrant</a></li>
+        <li class="nav-item" th:each="t : ${types}"><a class="nav-link py-1" th:href="@{/web/admin/stages(type=${t})}"
+            th:classappend="${mc == null and t == type} ? active" th:text="#{|TypeStage.${t}|}">Type</a></li>
+    </ul>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white">
+            <thead>
+            <tr><th scope="col">Sujet</th><th scope="col">Étudiant</th><th scope="col">Encadrant</th><th scope="col">Entreprise</th>
+                <th scope="col">Type</th><th scope="col">Statut</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${page.content}">
+                <td><a th:href="@{/web/admin/stages/{id}(id=${s.id})}" th:text="${s.sujet}">Sujet</a></td>
+                <td th:text="${s.etudiant.libelle}">Étudiant</td>
+                <td th:text="${s.enseignant == null} ? 'À affecter' : ${s.enseignant.libelle}">Encadrant</td>
+                <td th:text="${s.entreprise.libelle}">Entreprise</td>
+                <td th:text="#{|TypeStage.${s.typeStage}|}">Type</td>
+                <td><span th:replace="~{web/fragments :: statutStage(${s.statut})}"></span></td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="6" class="text-secondary">Aucun stage trouvé.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{web/fragments :: pagination(${page})}"></nav>
+</main>
+</body>
+</html>

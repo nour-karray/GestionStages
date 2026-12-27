@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Stages encadrés</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-3">Stages encadrés</h1>
+    <ul class="nav nav-pills mb-3" aria-label="Filtres">
+        <li class="nav-item"><a class="nav-link py-1" th:href="@{/web/enseignant/stages}"
+            th:classappend="${statut == null} ? active">Tous</a></li>
+        <li class="nav-item" th:each="s : ${statuts}"><a class="nav-link py-1" th:href="@{/web/enseignant/stages(statut=${s})}"
+            th:classappend="${s == statut} ? active" th:text="#{|StatutStage.${s}|}">Statut</a></li>
+    </ul>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white">
+            <thead>
+            <tr><th scope="col">Sujet</th><th scope="col">Étudiant</th><th scope="col">Entreprise</th><th scope="col">Période</th>
+                <th scope="col">Type</th><th scope="col">Statut</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${page.content}">
+                <td><a th:href="@{/web/enseignant/stages/{id}(id=${s.id})}" th:text="${s.sujet}">Sujet</a></td>
+                <td th:text="${s.etudiant.libelle}">Étudiant</td>
+                <td th:text="${s.entreprise.libelle}">Entreprise</td>
+                <td th:text="|du ${#temporals.format(s.dateDebut, 'dd/MM/yyyy')} au ${#temporals.format(s.dateFin, 'dd/MM/yyyy')}|">Période</td>
+                <td th:text="#{|TypeStage.${s.typeStage}|}">Type</td>
+                <td><span th:replace="~{web/fragments :: statutStage(${s.statut})}"></span></td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="6" class="text-secondary">Aucun stage trouvé.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{web/fragments :: pagination(${page})}"></nav>
+</main>
+</body>
+</html>

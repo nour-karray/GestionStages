@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Accueil</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <div class="card card-body mb-4">
+        <h1 class="h3 mb-1">Espace Étudiant</h1>
+        <p class="text-secondary mb-0">Bienvenue <span th:text="${utilisateur.prenom}">Prénom</span>.</p>
+    </div>
+    <div th:if="${#lists.isEmpty(resumes)}" class="alert alert-info">Vous n'avez aucun stage en cours.
+        <a class="alert-link" th:href="@{/web/etudiant/stages}">Voir tous mes stages</a></div>
+    <section class="card card-body mb-4" th:each="r : ${resumes}">
+        <h2 class="h5"><a th:href="@{/web/etudiant/stages/{id}(id=${r.stage.id})}" th:text="${r.stage.sujet}">Sujet</a></h2>
+        <p class="text-secondary" th:text="|${r.stage.entreprise.libelle}, encadrant : ${r.stage.enseignant?.libelle}|">Entreprise, encadrant</p>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex justify-content-between"><span>Avancement déclaré</span><strong th:text="|${r.avancement} %|">0 %</strong></div>
+                <div class="progress mb-3" aria-hidden="true"><div class="progress-bar" th:style="|width: ${r.avancement}%|"></div></div>
+                <div class="d-flex justify-content-between"><span>Étapes validées</span>
+                    <strong th:text="|${#numbers.formatDecimal(r.etapesValidees, 1, 0)} %|">0 %</strong></div>
+                <div class="progress" aria-hidden="true"><div class="progress-bar bg-success" th:style="|width: ${r.etapesValidees}%|"></div></div>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="h6">Étapes à faire</h3>
+                <p th:if="${#lists.isEmpty(r.aFaire)}" class="text-secondary mb-0">Aucune étape à faire.</p>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2" th:each="e : ${r.aFaire}">
+                        <span th:text="${e.titre}">Étape</span> <span th:replace="~{web/fragments :: statutEtape(${e.statut})}"></span>
+                        <div class="small text-secondary" th:if="${e.dateEcheance != null}"
+                             th:text="|Échéance : ${#temporals.format(e.dateEcheance, 'dd/MM/yyyy')}|">Échéance</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="h6">Prochaines réunions</h3>
+                <p th:if="${#lists.isEmpty(r.reunions)}" class="text-secondary mb-0">Aucune réunion prévue.</p>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2" th:each="m : ${r.reunions}">
+                        <span th:text="${m.objet}">Réunion</span>
+                        <div class="small text-secondary"
+                             th:text="${#temporals.format(m.dateHeure, 'dd/MM/yyyy HH:mm')} + (${m.lieu == null} ? '' : |, ${m.lieu}|)">Date, lieu</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

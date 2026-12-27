@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Réunions</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-1">Réunions</h1>
+    <p class="text-secondary">Pour planifier une réunion, ouvrez la page du stage concerné.</p>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white">
+            <thead>
+            <tr><th scope="col">Date</th><th scope="col">Objet</th><th scope="col">Étudiant</th><th scope="col">Stage</th>
+                <th scope="col">Lieu</th><th scope="col">Statut</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${page.content}">
+                <td th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}">Date</td>
+                <td th:text="${r.objet}">Objet</td>
+                <td th:text="${r.etudiant.libelle}">Étudiant</td>
+                <td><a th:href="@{/web/enseignant/stages/{id}(id=${r.stageId})}" th:text="${r.sujetStage}">Stage</a></td>
+                <td th:text="${r.lieu}">Lieu</td>
+                <td><span th:replace="~{web/fragments :: statutReunion(${r.statut})}"></span></td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="6" class="text-secondary">Aucune réunion.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{web/fragments :: pagination(${page})}"></nav>
+</main>
+</body>
+</html>

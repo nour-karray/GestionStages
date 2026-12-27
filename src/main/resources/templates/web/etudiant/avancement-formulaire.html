@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Déclarer mon avancement</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-1">Déclarer mon avancement</h1>
+    <p class="text-secondary" th:text="|${stage.sujet}, avancement actuel : ${avancement} %|">Stage, avancement</p>
+    <!-- Sans th:action, le formulaire serait envoyé sans jeton CSRF et refusé -->
+    <form class="card card-body" style="max-width: 40rem" method="post" th:object="${formulaire}"
+          th:action="@{${adresse}}">
+        <div th:replace="~{web/fragments :: erreursGenerales}"></div>
+        <div class="mb-3">
+            <label class="form-label" for="pourcentage">Avancement total du stage, en % <span class="text-danger" aria-hidden="true">*</span></label>
+            <input type="number" class="form-control" th:field="*{pourcentage}" th:errorclass="is-invalid" min="0" max="100" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('pourcentage')}">Ce champ <span th:errors="*{pourcentage}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description">Travail réalisé <span class="text-danger" aria-hidden="true">*</span></label>
+            <textarea class="form-control" th:field="*{description}" th:errorclass="is-invalid" rows="5" maxlength="10000" required></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}">Ce champ <span th:errors="*{description}"></span>.</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/web/etudiant/stages/{id}(id=${stage.id})}">Retour au stage</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Mes stages</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-3">Mes stages</h1>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white">
+            <thead>
+            <tr><th scope="col">Sujet</th><th scope="col">Entreprise</th><th scope="col">Encadrant</th><th scope="col">Période</th>
+                <th scope="col">Type</th><th scope="col">Statut</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${page.content}">
+                <td><a th:href="@{/web/etudiant/stages/{id}(id=${s.id})}" th:text="${s.sujet}">Sujet</a></td>
+                <td th:text="${s.entreprise.libelle}">Entreprise</td>
+                <td th:text="${s.enseignant == null} ? 'À affecter' : ${s.enseignant.libelle}">Encadrant</td>
+                <td th:text="|du ${#temporals.format(s.dateDebut, 'dd/MM/yyyy')} au ${#temporals.format(s.dateFin, 'dd/MM/yyyy')}|">Période</td>
+                <td th:text="#{|TypeStage.${s.typeStage}|}">Type</td>
+                <td><span th:replace="~{web/fragments :: statutStage(${s.statut})}"></span></td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="6" class="text-secondary">Vous n'avez aucun stage.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{web/fragments :: pagination(${page})}"></nav>
+</main>
+</body>
+</html>

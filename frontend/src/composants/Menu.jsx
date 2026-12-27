@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useSession } from '../contextes/SessionContext.jsx';
 import { libelle } from '../utils/referentiel.js';
 import { BoutonAction } from './Boutons.jsx';
+import LienAccueil from './LienAccueil.jsx';
 import { Marque } from './Logo.jsx';
 
 const ESPACES = {
@@ -18,6 +19,7 @@ export default function Menu({ pages }) {
                 <nav className="pastilles-menu" aria-label="Menu principal">
                     <Liens pages={pages} />
                 </nav>
+                <LienAccueil />
                 <div className={'compte role-' + utilisateur.role.toLowerCase()}>
                     <Link className="lien-profil" to="/profil" title="Mon profil" aria-label="Mon profil">
                         <span className="avatar" aria-hidden="true">{utilisateur.prenom[0]}</span>

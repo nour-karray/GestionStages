@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Connexion</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <div class="row g-4 align-items-stretch">
+        <!-- Sur téléphone, le formulaire passe avant la présentation -->
+        <div class="col-lg-7 order-2 order-lg-1">
+            <p class="titre-connexion h1 mb-3">Suivez chaque stage, <span class="texte-degrade">de l'affectation au rapport final.</span></p>
+            <p class="text-secondary">L'administration affecte les encadrants, l'enseignant valide les étapes et l'étudiant
+                déclare son avancement et dépose ses livrables.</p>
+            <img class="photo photo-connexion mb-3" th:src="@{/images/connexion-cours.jpg}"
+                 alt="Étudiants assis dans une salle de cours face à leur enseignant">
+            <div class="row row-cols-1 row-cols-sm-3 g-2">
+                <div class="col"><div class="etiquette h-100">
+                    <span class="vignette vert"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#etapes}"/></svg></span>
+                    <span><strong>Étapes</strong><small>Validées</small></span></div></div>
+                <div class="col"><div class="etiquette h-100">
+                    <span class="vignette ciel"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#reunions}"/></svg></span>
+                    <span><strong>Réunions</strong><small>Planifiées</small></span></div></div>
+                <div class="col"><div class="etiquette h-100">
+                    <span class="vignette"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#documents}"/></svg></span>
+                    <span><strong>Livrables</strong><small>Déposés</small></span></div></div>
+            </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2">
+            <div class="card card-body card-haute h-100 justify-content-center p-4">
+                <h1 class="h3 mb-1">Connexion</h1>
+                <p class="text-secondary">Entrez vos identifiants pour accéder à votre espace.</p>
+                <div th:if="${param.erreur}" class="alert alert-danger" role="alert">Email ou mot de passe incorrect.</div>
+                <div th:if="${param.deconnecte}" class="alert alert-success" role="status">Vous êtes déconnecté.</div>
+                <div th:if="${param.expiree}" class="alert alert-warning" role="alert">Votre session a expiré. Reconnectez-vous.</div>
+                <div th:if="${param.desactive}" class="alert alert-warning" role="alert">Votre compte n'est plus actif.</div>
+                <!-- Spring Security attend les noms "username" et "password" -->
+                <form th:action="@{/web/connexion}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Email</label>
+                        <input class="form-control" type="email" id="username" name="username"
+                               autocomplete="username" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="password">Mot de passe</label>
+                        <input class="form-control" type="password" id="password" name="password"
+                               autocomplete="current-password" required>
+                    </div>
+                    <button class="btn btn-primary btn-grand w-100" type="submit">
+                        <svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#cle}"/></svg>Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

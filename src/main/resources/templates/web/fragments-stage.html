@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Parties communes aux pages d'un stage de l'encadrant et de l'étudiant -->
+
+<section th:fragment="informations" class="card card-body mb-4">
+    <h2 class="h5">Informations</h2>
+    <dl class="mb-0">
+        <dt>Étudiant</dt><dd th:text="${stage.etudiant.libelle}">Étudiant</dd>
+        <dt>Encadrant</dt><dd th:text="${stage.enseignant == null} ? 'À affecter' : ${stage.enseignant.libelle}">Encadrant</dd>
+        <dt>Entreprise</dt><dd th:text="${stage.entreprise.libelle}">Entreprise</dd>
+        <dt>Type</dt><dd th:text="#{|TypeStage.${stage.typeStage}|}">Type</dd>
+        <dt>Période</dt>
+        <dd th:text="|du ${#temporals.format(stage.dateDebut, 'dd/MM/yyyy')} au ${#temporals.format(stage.dateFin, 'dd/MM/yyyy')}|">Période</dd>
+        <dt>Étapes validées</dt><dd th:text="|${#numbers.formatDecimal(etapesValidees, 1, 0)} %|">0 %</dd>
+        <dt>Avancement déclaré</dt><dd class="mb-0" th:text="|${avancement} %|">0 %</dd>
+    </dl>
+    <p th:if="${stage.description != null}" class="mt-3 mb-0" style="white-space: pre-line"
+       th:text="${stage.description}">Description</p>
+</section>
+
+<div th:fragment="observations">
+    <p th:if="${#lists.isEmpty(observations)}" class="text-secondary mb-0">Aucune observation.</p>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item px-0" th:each="o : ${observations}">
+            <div class="small text-secondary"
+                 th:text="|${#temporals.format(o.dateCreation, 'dd/MM/yyyy HH:mm')}, ${o.auteur.libelle}| + (${o.etape == null} ? '' : |, étape « ${o.etape.libelle} »|)">Date, auteur</div>
+            <div style="white-space: pre-line" th:text="${o.commentaire}">Commentaire</div>
+            <div th:if="${o.recommandation != null}"><strong>Recommandation :</strong>
+                <span style="white-space: pre-line" th:text="${o.recommandation}">Recommandation</span></div>
+        </li>
+    </ul>
+</div>
+
+<div th:fragment="avancements">
+    <p th:if="${#lists.isEmpty(avancements)}" class="text-secondary mb-0">Aucun avancement déclaré.</p>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item px-0" th:each="a : ${avancements}">
+            <strong th:text="|${a.pourcentage} %|">0 %</strong>
+            <span class="small text-secondary" th:text="|le ${#temporals.format(a.dateDeclaration, 'dd/MM/yyyy')}|">Date</span>
+            <div style="white-space: pre-line" th:text="${a.description}">Description</div>
+        </li>
+    </ul>
+</div>
+
+<div th:fragment="livrables">
+    <p th:if="${#lists.isEmpty(livrables)}" class="text-secondary mb-0">Aucun livrable déposé.</p>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item px-0" th:each="l : ${livrables}">
+            <strong th:text="${l.titre}">Titre</strong>
+            <div class="small text-secondary"
+                 th:text="|Déposé le ${#temporals.format(l.dateDepot, 'dd/MM/yyyy')}| + (${l.etape == null} ? '' : |, étape « ${l.etape.libelle} »|)">Date</div>
+            <div th:if="${l.description != null}" style="white-space: pre-line" th:text="${l.description}">Description</div>
+            <a th:if="${l.lien != null}" th:href="${l.lien}" target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>
+        </li>
+    </ul>
+</div>
+</body>
+</html>

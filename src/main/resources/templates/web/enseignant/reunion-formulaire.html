@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title th:text="${creation} ? 'Planifier une réunion' : 'Modifier une réunion'">Planifier une réunion</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-1" th:text="${creation} ? 'Planifier une réunion' : 'Modifier une réunion'">Planifier une réunion</h1>
+    <p class="text-secondary" th:text="|${stage.sujet}, ${stage.etudiant.libelle}|">Stage, étudiant</p>
+    <!-- Sans th:action, le formulaire serait envoyé sans jeton CSRF et refusé -->
+    <form class="card card-body" style="max-width: 40rem" method="post" th:object="${formulaire}"
+          th:action="@{${adresse}}">
+        <div th:replace="~{web/fragments :: erreursGenerales}"></div>
+        <div class="mb-3">
+            <label class="form-label" for="objet">Objet <span class="text-danger" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" th:field="*{objet}" th:errorclass="is-invalid" maxlength="200" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('objet')}">Ce champ <span th:errors="*{objet}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="dateHeure">Date et heure <span class="text-danger" aria-hidden="true">*</span></label>
+            <input type="datetime-local" class="form-control" th:field="*{dateHeure}" th:errorclass="is-invalid" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('dateHeure')}">Ce champ <span th:errors="*{dateHeure}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="lieu">Lieu ou lien de la réunion</label>
+            <input type="text" class="form-control" th:field="*{lieu}" th:errorclass="is-invalid" maxlength="500">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('lieu')}">Ce champ <span th:errors="*{lieu}"></span>.</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/web/enseignant/stages/{id}(id=${stage.id})}">Retour au stage</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

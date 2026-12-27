@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Tableau de bord</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <div class="card card-body mb-4">
+        <h1 class="h3 mb-1">Tableau de bord</h1>
+        <p class="text-secondary mb-0">Bienvenue <span th:text="${utilisateur.prenom}">Prénom</span>.</p>
+    </div>
+    <div th:if="${stats.stagesSansEncadrant > 0}" class="alert alert-warning">
+        <span th:text="|${stats.stagesSansEncadrant} stage(s) en attente sans encadrant.|">Stages sans encadrant.</span>
+        <a class="alert-link" th:href="@{/web/admin/stages(sansEncadrant=true)}">Affecter un enseignant</a>
+    </div>
+    <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
+        <div class="col"><a class="indicateur card card-body h-100 text-decoration-none" th:href="@{/web/admin/stages}">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Stages
+                <span class="vignette"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#documents}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${stats.stages}">0</span></a></div>
+        <div class="col"><a class="indicateur vert card card-body h-100 text-decoration-none" th:href="@{/web/admin/etudiants}">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Étudiants
+                <span class="vignette vert"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#personnes}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${stats.etudiants}">0</span></a></div>
+        <div class="col"><a class="indicateur ciel card card-body h-100 text-decoration-none" th:href="@{/web/admin/enseignants}">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Enseignants
+                <span class="vignette ciel"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#etapes}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${stats.enseignants}">0</span></a></div>
+        <div class="col"><a class="indicateur ambre card card-body h-100 text-decoration-none" th:href="@{/web/admin/entreprises}">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Entreprises
+                <span class="vignette ambre"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#entreprise}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${stats.entreprises}">0</span></a></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card card-body h-100">
+                <h2 class="h5">Stages par statut</h2>
+                <div class="mb-2" th:each="e : ${stats.stagesParStatut}">
+                    <div class="d-flex justify-content-between">
+                        <span th:text="#{|StatutStage.${e.key}|}">Libellé</span><strong th:text="${e.value}">0</strong>
+                    </div>
+                    <!-- Part du total des stages -->
+                    <div class="progress" aria-hidden="true">
+                        <div class="progress-bar" th:style="|width: ${stats.stages == 0 ? 0 : e.value * 100 / stats.stages}%|"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-body h-100">
+                <h2 class="h5">Stages par type</h2>
+                <div class="mb-2" th:each="e : ${stats.stagesParType}">
+                    <div class="d-flex justify-content-between">
+                        <span th:text="#{|TypeStage.${e.key}|}">Libellé</span><strong th:text="${e.value}">0</strong>
+                    </div>
+                    <!-- Part du total des stages -->
+                    <div class="progress" aria-hidden="true">
+                        <div class="progress-bar" th:style="|width: ${stats.stages == 0 ? 0 : e.value * 100 / stats.stages}%|"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

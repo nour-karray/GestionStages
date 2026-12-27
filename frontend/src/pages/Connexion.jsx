@@ -2,6 +2,7 @@ import { CalendarDays, FileText, ListChecks, KeyRound } from 'lucide-react';
 import { useState } from 'react';
 import { Erreur, Vignette } from '../composants/Affichage.jsx';
 import Champ from '../composants/Champ.jsx';
+import LienAccueil from '../composants/LienAccueil.jsx';
 import { Embleme, Marque } from '../composants/Logo.jsx';
 import { useSession } from '../contextes/SessionContext.jsx';
 
@@ -30,7 +31,10 @@ export default function Connexion() {
 
     return (
         <main className="connexion quadrillage">
-            <div className="marque"><Marque sousTitre="Suivi des stages universitaires" /></div>
+            <div className="entete-connexion">
+                <div className="marque"><Marque sousTitre="Suivi des stages universitaires" /></div>
+                <LienAccueil />
+            </div>
             <div className="connexion-grille">
                 <Presentation />
                 <div className="carte">

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title th:text="${stage.sujet}">Stage</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <a th:href="@{/web/admin/stages}">Retour aux stages</a>
+    <div class="d-flex flex-wrap align-items-center gap-2 my-3">
+        <h1 class="h3 mb-0" th:text="${stage.sujet}">Sujet</h1>
+        <span th:replace="~{web/fragments :: statutStage(${stage.statut})}"></span>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Étudiant</dt><dd class="col-sm-8" th:text="${stage.etudiant.libelle}">Étudiant</dd>
+                    <dt class="col-sm-4">Encadrant</dt>
+                    <dd class="col-sm-8" th:text="${stage.enseignant == null} ? 'À affecter' : ${stage.enseignant.libelle}">Encadrant</dd>
+                    <dt class="col-sm-4">Entreprise</dt><dd class="col-sm-8" th:text="${stage.entreprise.libelle}">Entreprise</dd>
+                    <dt class="col-sm-4">Type</dt><dd class="col-sm-8" th:text="#{|TypeStage.${stage.typeStage}|}">Type</dd>
+                    <dt class="col-sm-4">Période</dt>
+                    <dd class="col-sm-8" th:text="|du ${#temporals.format(stage.dateDebut, 'dd/MM/yyyy')} au ${#temporals.format(stage.dateFin, 'dd/MM/yyyy')}|">Période</dd>
+                    <dt class="col-sm-4">Avancement déclaré</dt><dd class="col-sm-8" th:text="|${avancement} %|">0 %</dd>
+                    <dt class="col-sm-4">Étapes validées</dt>
+                    <dd class="col-sm-8" th:text="|${#numbers.formatDecimal(etapesValidees, 1, 0)} %|">0 %</dd>
+                </dl>
+                <!-- white-space : garde les retours à la ligne saisis -->
+                <p th:if="${stage.description != null}" class="mt-3 mb-0" style="white-space: pre-line"
+                   th:text="${stage.description}">Description</p>
+            </div>
+        </div>
+        <div class="col-lg-5" th:if="${ouvert}">
+            <form class="card card-body mb-3" th:action="@{/web/admin/stages/{id}/encadrant(id=${stage.id})}" method="post">
+                <label class="form-label" for="enseignantId"
+                       th:text="${stage.enseignant == null} ? 'Affecter un encadrant' : 'Changer l\'encadrant'">Affecter</label>
+                <div class="d-flex gap-2">
+                    <select class="form-select" id="enseignantId" name="enseignantId" required>
+                        <option value="">Choisir un enseignant</option>
+                        <option th:each="e : ${enseignants}" th:value="${e.id}" th:text="${e.libelle}"
+                                th:unless="${stage.enseignant != null and stage.enseignant.id == e.id}">Enseignant</option>
+                    </select>
+                    <button class="btn btn-primary" type="submit">Affecter</button>
+                </div>
+            </form>
+            <div class="card card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-primary" th:href="@{/web/admin/stages/{id}/modification(id=${stage.id})}">Modifier</a>
+                    <form th:if="${stage.statut.name() == 'EN_ATTENTE' and stage.enseignant != null}"
+                          th:action="@{/web/admin/stages/{id}/demarrage(id=${stage.id})}" method="post">
+                        <button class="btn btn-success" type="submit">Démarrer</button>
+                    </form>
+                    <form th:if="${stage.statut.name() == 'EN_COURS'}" th:action="@{/web/admin/stages/{id}/fin(id=${stage.id})}"
+                          method="post" onsubmit="return confirm('Terminer ce stage ? Il ne sera plus modifiable.')">
+                        <button class="btn btn-success" type="submit">Terminer</button>
+                    </form>
+                    <form th:action="@{/web/admin/stages/{id}/annulation(id=${stage.id})}" method="post"
+                          onsubmit="return confirm('Annuler ce stage ? Il ne sera plus modifiable.')">
+                        <button class="btn btn-outline-danger" type="submit">Annuler le stage</button>
+                    </form>
+                </div>
+                <p th:if="${stage.enseignant == null}" class="form-text mb-0">Affectez un encadrant pour pouvoir démarrer le stage.</p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

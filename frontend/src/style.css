@@ -108,6 +108,9 @@ small, .meta { color: var(--discret); font-size: .82rem; }
 .bouton.rond { padding: .4rem; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--discret); }
 .bouton.rond:hover { color: var(--rose-vif); background: var(--rose-clair); }
 
+.lien-accueil { display: flex; align-items: center; gap: .4rem; padding: .4rem; font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.lien-accueil:hover { color: var(--encre); }
+
 .menu-mobile { display: none; }
 
 main { max-width: 1240px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 1.5rem) 3rem; }
@@ -279,6 +282,8 @@ dialog::backdrop { background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); 
 .connexion .carte > form > p:not(.erreur-formulaire) { margin: .25rem 0 0; color: var(--discret); font-size: .9rem; }
 .connexion .bouton.principal { width: 100%; margin-top: 1.25rem; padding: .75rem; font-size: .95rem; box-shadow: var(--ombre-marque); }
 
+.entete-connexion { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
 /* Scène de la page de connexion : trois cartes flottantes qui résument le suivi */
 .scene { position: relative; flex: 1; min-height: 19rem; overflow: hidden; border: 1px solid var(--ligne); border-radius: 1.5rem; background-color: #fff; box-shadow: var(--ombre-haute); }
 .scene::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 25% 20%, rgb(79 70 229 / 14%), transparent 55%), radial-gradient(circle at 80% 85%, rgb(2 132 199 / 18%), transparent 55%); }
@@ -298,6 +303,18 @@ dialog::backdrop { background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); 
 }
 
 /* ===== Écrans moyens et mobiles ===== */
+/* Lien « Accueil du projet » : seulement l'icône quand la barre est pleine */
+@media (min-width: 561px) and (max-width: 1399px) {
+    .barre { gap: .5rem; padding-inline: 1.5rem; }
+    .barre .lien-accueil span { display: none; }
+}
+
+/* Sur téléphone, il passe sous la marque */
+@media (max-width: 560px) {
+    .barre { flex-wrap: wrap; gap: .25rem .5rem; }
+    .barre .lien-accueil { order: 1; }
+}
+
 @media (max-width: 1080px) {
     .pastilles-menu a { padding: .4rem .75rem; }
     .pastilles-menu .icone, .compte .nom, .marque small { display: none; }
