@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title th:text="${stage.sujet}">Stage</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <a th:href="@{/web/etudiant/stages}">Retour à mes stages</a>
+    <div class="d-flex flex-wrap align-items-center gap-2 my-3">
+        <h1 class="h3 mb-0" th:text="${stage.sujet}">Sujet</h1>
+        <span th:replace="~{web/fragments :: statutStage(${stage.statut})}"></span>
+    </div>
+    <p th:if="${stage.statut.name() == 'EN_ATTENTE'}" class="alert alert-info">Ce stage n'est pas encore démarré.
+        Vous pourrez déclarer votre avancement et déposer des livrables après son démarrage.</p>
+    <p th:if="${!enCours and stage.statut.name() != 'EN_ATTENTE'}" class="alert alert-secondary">Ce stage est clos :
+        il reste consultable mais n'est plus modifiable.</p>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <section class="card card-body mb-4">
+                <h2 class="h5">Étapes</h2>
+                <p th:if="${#lists.isEmpty(etapes)}" class="text-secondary mb-0">Votre encadrant n'a pas encore ajouté d'étape.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0" th:each="e : ${etapes}">
+                        <strong th:text="${e.titre}">Étape</strong>
+                        <span th:replace="~{web/fragments :: statutEtape(${e.statut})}"></span>
+                        <div class="small text-secondary" th:if="${e.dateEcheance != null}"
+                             th:text="|Échéance : ${#temporals.format(e.dateEcheance, 'dd/MM/yyyy')}|">Échéance</div>
+                        <div class="small text-secondary" th:if="${e.dateValidation != null}"
+                             th:text="|Validée le ${#temporals.format(e.dateValidation, 'dd/MM/yyyy')} par ${e.validePar?.libelle}|">Validation</div>
+                        <div th:if="${e.description != null}" style="white-space: pre-line" th:text="${e.description}">Description</div>
+                        <!-- À faire ou à corriger, puis en cours, puis en attente de la décision de l'encadrant -->
+                        <form class="mt-2" method="post" th:action="@{/web/etudiant/etapes/{id}/debut(id=${e.id})}"
+                              th:if="${enCours and (e.statut.name() == 'A_FAIRE' or e.statut.name() == 'A_CORRIGER')}">
+                            <button class="btn btn-sm btn-outline-primary" type="submit"
+                                    th:text="${e.statut.name() == 'A_FAIRE'} ? 'Commencer' : 'Reprendre'">Commencer</button>
+                        </form>
+                        <form class="mt-2" method="post" th:action="@{/web/etudiant/etapes/{id}/soumission(id=${e.id})}"
+                              th:if="${enCours and e.statut.name() == 'EN_COURS'}">
+                            <button class="btn btn-sm btn-success" type="submit">Soumettre à l'encadrant</button>
+                        </form>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="card card-body mb-4">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                    <h2 class="h5 mb-0">Livrables</h2>
+                    <a th:if="${enCours}" class="btn btn-sm btn-primary"
+                       th:href="@{/web/etudiant/stages/{id}/livrable(id=${stage.id})}">Déposer un livrable</a>
+                </div>
+                <div th:replace="~{web/fragments-stage :: livrables}"></div>
+            </section>
+
+            <section class="card card-body">
+                <h2 class="h5">Observations et recommandations</h2>
+                <div th:replace="~{web/fragments-stage :: observations}"></div>
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <section th:replace="~{web/fragments-stage :: informations}"></section>
+            <section class="card card-body mb-4">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                    <h2 class="h5 mb-0">Avancement</h2>
+                    <a th:if="${enCours}" class="btn btn-sm btn-primary"
+                       th:href="@{/web/etudiant/stages/{id}/avancement(id=${stage.id})}">Déclarer</a>
+                </div>
+                <div th:replace="~{web/fragments-stage :: avancements}"></div>
+            </section>
+            <section class="card card-body">
+                <h2 class="h5">Réunions</h2>
+                <p th:if="${#lists.isEmpty(reunions)}" class="text-secondary mb-0">Aucune réunion.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0" th:each="r : ${reunions}">
+                        <strong th:text="${r.objet}">Réunion</strong>
+                        <span th:replace="~{web/fragments :: statutReunion(${r.statut})}"></span>
+                        <div class="small text-secondary"
+                             th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')} + (${r.lieu == null} ? '' : |, ${r.lieu}|)">Date, lieu</div>
+                        <div th:if="${r.compteRendu != null}" style="white-space: pre-line" th:text="${r.compteRendu}">Compte rendu</div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

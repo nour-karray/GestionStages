@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title th:text="${creation} ? 'Ajouter une étape' : 'Modifier une étape'">Ajouter une étape</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-1" th:text="${creation} ? 'Ajouter une étape' : 'Modifier une étape'">Ajouter une étape</h1>
+    <p class="text-secondary" th:text="|${stage.sujet}, ${stage.etudiant.libelle}|">Stage, étudiant</p>
+    <!-- Sans th:action, le formulaire serait envoyé sans jeton CSRF et refusé -->
+    <form class="card card-body" style="max-width: 40rem" method="post" th:object="${formulaire}"
+          th:action="@{${adresse}}">
+        <div th:replace="~{web/fragments :: erreursGenerales}"></div>
+        <div class="mb-3">
+            <label class="form-label" for="titre">Titre <span class="text-danger" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" th:field="*{titre}" th:errorclass="is-invalid" maxlength="200" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('titre')}">Ce champ <span th:errors="*{titre}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" th:field="*{description}" th:errorclass="is-invalid" rows="4" maxlength="10000"></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}">Ce champ <span th:errors="*{description}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="dateEcheance">Échéance</label>
+            <input type="date" class="form-control" th:field="*{dateEcheance}" th:errorclass="is-invalid" th:min="${stage.dateDebut}" th:max="${stage.dateFin}">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('dateEcheance')}">Ce champ <span th:errors="*{dateEcheance}"></span>.</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/web/enseignant/stages/{id}(id=${stage.id})}">Retour au stage</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

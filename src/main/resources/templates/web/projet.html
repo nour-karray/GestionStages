@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Accueil du projet</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <div class="row align-items-center g-4 g-lg-5 mb-4">
+        <div class="col-lg-6">
+            <h1 class="titre-accueil">Gestion des stages <span class="texte-degrade">et du suivi des étudiants</span></h1>
+            <p class="fs-5 text-secondary mt-3 mb-0">Une seule application, avec deux interfaces. Choisissez celle à ouvrir.</p>
+        </div>
+        <div class="col-lg-6">
+            <img class="photo photo-accueil" th:src="@{/images/accueil-etudiants.jpg}"
+                 alt="Groupe d'étudiants réunis autour d'un ordinateur dans un amphithéâtre">
+            <div class="sur-photo d-flex flex-wrap justify-content-center gap-2 px-3">
+                <div class="etiquette">
+                    <span class="vignette vert"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#etapes}"/></svg></span>
+                    <span><strong>Étapes</strong><small>Validées par l'encadrant</small></span>
+                </div>
+                <div class="etiquette">
+                    <span class="vignette ciel"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#reunions}"/></svg></span>
+                    <span><strong>Réunions</strong><small>Planifiées et suivies</small></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+        <div class="col">
+            <section class="card card-body card-haute h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="vignette"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#serveur}"/></svg></span>
+                    <div><h2 class="h4 mb-0">Interface SSR</h2><span class="small fw-semibold text-secondary">Étudiant 1</span></div>
+                </div>
+                <p>Les pages sont construites sur le serveur avec Spring MVC et Thymeleaf. La connexion est protégée
+                    par Spring Security.</p>
+                <div class="schema mt-auto mb-3">
+                    <span><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#serveur}"/></svg>Serveur</span>
+                    <span>HTML<svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#fleche}"/></svg></span>
+                    <span><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#navigateur}"/></svg>Navigateur</span>
+                </div>
+                <a class="btn btn-primary btn-grand" th:href="@{/web/accueil}">Ouvrir l'interface SSR
+                    <svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#fleche}"/></svg></a>
+            </section>
+        </div>
+        <div class="col">
+            <section class="card card-body card-haute h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="vignette ciel"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#navigateur}"/></svg></span>
+                    <div><h2 class="h4 mb-0">Interface CSR</h2><span class="small fw-semibold text-secondary">Étudiant 2</span></div>
+                </div>
+                <p>Les pages sont construites dans le navigateur avec React, à partir des données de l'API REST.</p>
+                <div class="schema mt-auto mb-3">
+                    <span><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#serveur}"/></svg>API REST</span>
+                    <span>JSON<svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#fleche}"/></svg></span>
+                    <span><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#navigateur}"/></svg>Navigateur</span>
+                </div>
+                <a th:if="${csrDisponible}" class="btn btn-primary btn-grand" th:href="@{/app}">Ouvrir l'interface CSR
+                    <svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#fleche}"/></svg></a>
+                <div th:unless="${csrDisponible}" class="alert alert-warning mb-0">Cette interface n'est pas encore construite.
+                    Lancez <code>npm --prefix frontend ci</code>, puis <code>npm --prefix frontend run build</code>,
+                    et redémarrez l'application.</div>
+            </section>
+        </div>
+    </div>
+
+    <section class="card card-body mb-5">
+        <div class="row align-items-center g-3">
+            <div class="col-lg d-flex align-items-start gap-3">
+                <span class="vignette vert"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#base}"/></svg></span>
+                <div>
+                    <h2 class="h4 mb-0">Services et base de données</h2>
+                    <span class="small fw-semibold text-secondary">Étudiant 3</span>
+                    <p class="mt-2 mb-0">Les deux interfaces utilisent les mêmes services métier, les mêmes entités JPA et la même
+                        base MySQL. Une étape validée dans une interface est donc validée dans l'autre.</p>
+                </div>
+            </div>
+            <div class="col-lg-auto technologies d-flex flex-wrap gap-2">
+                <span>Services</span><span>JPA</span><span>MySQL</span><span>Docker</span>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="h3 mb-3">Un espace pour chaque rôle</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <article class="card overflow-hidden h-100">
+                <img class="photo photo-role" th:src="@{/images/role-etudiant.jpg}" alt="Jeune femme qui prend des notes devant son ordinateur">
+                <div class="card-body"><h3 class="h5">Étudiant</h3>
+                    <p class="mb-0">Déclare son avancement et dépose ses livrables.</p></div>
+            </article>
+        </div>
+        <div class="col">
+            <article class="card overflow-hidden h-100">
+                <img class="photo photo-role" th:src="@{/images/role-enseignant.jpg}" alt="Homme debout qui aide une collègue assise devant un ordinateur">
+                <div class="card-body"><h3 class="h5">Enseignant</h3>
+                    <p class="mb-0">Suit ses étudiants et valide les étapes.</p></div>
+            </article>
+        </div>
+        <div class="col">
+            <article class="card overflow-hidden h-100">
+                <img class="photo photo-role" th:src="@{/images/role-administrateur.jpg}" alt="Réunion de six personnes autour d'une table basse">
+                <div class="card-body"><h3 class="h5">Administrateur</h3>
+                    <p class="mb-0">Gère les comptes et affecte les encadrants.</p></div>
+            </article>
+        </div>
+    </div>
+</main>
+</body>
+</html>

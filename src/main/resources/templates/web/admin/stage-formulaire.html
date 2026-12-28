@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title th:text="${id == null} ? 'Ajouter un stage' : 'Modifier un stage'">Ajouter un stage</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-3" th:text="${id == null} ? 'Ajouter un stage' : 'Modifier un stage'">Ajouter un stage</h1>
+    <!-- Sans th:action, le formulaire serait envoyé sans jeton CSRF et refusé -->
+    <form class="card card-body" style="max-width: 40rem" method="post" th:object="${formulaire}"
+          th:action="${id == null} ? @{/web/admin/stages} : @{/web/admin/stages/{id}/modification(id=${id})}">
+        <div th:replace="~{web/fragments :: erreursGenerales}"></div>
+        <div class="mb-3">
+            <label class="form-label" for="sujet">Sujet <span class="text-danger" aria-hidden="true">*</span></label>
+            <input class="form-control" type="text" th:field="*{sujet}" th:errorclass="is-invalid" maxlength="255" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('sujet')}">Ce champ <span th:errors="*{sujet}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" rows="4" th:field="*{description}" th:errorclass="is-invalid" maxlength="10000"></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}">Ce champ <span th:errors="*{description}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="dateDebut">Date de début <span class="text-danger" aria-hidden="true">*</span></label>
+            <input class="form-control" type="date" th:field="*{dateDebut}" th:errorclass="is-invalid" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('dateDebut')}">Ce champ <span th:errors="*{dateDebut}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="dateFin">Date de fin <span class="text-danger" aria-hidden="true">*</span></label>
+            <input class="form-control" type="date" th:field="*{dateFin}" th:errorclass="is-invalid" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('dateFin')}">Ce champ <span th:errors="*{dateFin}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="typeStage">Type <span class="text-danger" aria-hidden="true">*</span></label>
+            <select class="form-select" th:field="*{typeStage}" th:errorclass="is-invalid" required>
+                <option value="">Choisir un type</option>
+                <option th:each="o : ${types}" th:value="${o}" th:text="#{|TypeStage.${o}|}">Choix</option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('typeStage')}">Ce champ <span th:errors="*{typeStage}"></span>.</div>
+        </div>
+        <div class="mb-3" th:if="${creation}">
+            <label class="form-label" for="etudiantId">Étudiant <span class="text-danger" aria-hidden="true">*</span></label>
+            <select class="form-select" th:field="*{etudiantId}" th:errorclass="is-invalid" required>
+                <option value="">Choisir un étudiant</option>
+                <option th:each="o : ${etudiants}" th:value="${o.id}" th:text="${o.libelle}">Choix</option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('etudiantId')}">Ce champ <span th:errors="*{etudiantId}"></span>.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="entrepriseId">Entreprise <span class="text-danger" aria-hidden="true">*</span></label>
+            <select class="form-select" th:field="*{entrepriseId}" th:errorclass="is-invalid" required>
+                <option value="">Choisir une entreprise</option>
+                <option th:each="o : ${entreprises}" th:value="${o.id}" th:text="${o.libelle}">Choix</option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('entrepriseId')}">Ce champ <span th:errors="*{entrepriseId}"></span>.</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/web/admin/stages}">Retour à la liste</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

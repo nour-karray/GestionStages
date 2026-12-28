@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Accès refusé</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3">Accès refusé</h1>
+    <p>Votre rôle ne permet pas d'ouvrir cette page.</p>
+    <a class="btn btn-primary" th:href="@{/web/accueil}">Revenir à mon espace</a>
+</main>
+</body>
+</html>

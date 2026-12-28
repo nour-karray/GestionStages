@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Compte rendu de réunion</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-1">Compte rendu de réunion</h1>
+    <p class="text-secondary" th:text="|${reunion.objet}, ${#temporals.format(reunion.dateHeure, 'dd/MM/yyyy HH:mm')}, ${reunion.etudiant.libelle}|">Réunion</p>
+    <!-- Sans th:action, le formulaire serait envoyé sans jeton CSRF et refusé -->
+    <form class="card card-body" style="max-width: 40rem" method="post" th:object="${formulaire}"
+          th:action="@{${adresse}}">
+        <div th:replace="~{web/fragments :: erreursGenerales}"></div>
+        <div class="mb-3">
+            <label class="form-label" for="compteRendu">Compte rendu <span class="text-danger" aria-hidden="true">*</span></label>
+            <textarea class="form-control" th:field="*{compteRendu}" th:errorclass="is-invalid" rows="8" maxlength="10000" required></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('compteRendu')}">Ce champ <span th:errors="*{compteRendu}"></span>.</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/web/enseignant/stages/{id}(id=${reunion.stageId})}">Retour au stage</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

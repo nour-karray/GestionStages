@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Accueil</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <div class="card card-body mb-4">
+        <h1 class="h3 mb-1">Espace Enseignant</h1>
+        <p class="text-secondary mb-0">Bienvenue <span th:text="${utilisateur.prenom}">Prénom</span>.</p>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
+        <div class="col"><a class="indicateur card card-body h-100 text-decoration-none" th:href="@{/web/enseignant/etudiants}">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Mes étudiants
+                <span class="vignette"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#personnes}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${etudiants}">0</span></a></div>
+        <div class="col"><a class="indicateur ciel card card-body h-100 text-decoration-none" th:href="@{/web/enseignant/stages(statut=EN_COURS)}">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Stages en cours
+                <span class="vignette ciel"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#documents}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${stagesEnCours}">0</span></a></div>
+        <div class="col"><div class="indicateur ambre card card-body h-100">
+            <span class="d-flex justify-content-between align-items-center fw-semibold text-secondary">Étapes à valider
+                <span class="vignette ambre"><svg class="icone" aria-hidden="true"><use th:href="@{/images/icones.svg#etapes}"/></svg></span></span>
+            <span class="h2 mb-0" th:text="${#lists.size(aValider)}">0</span></div></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card card-body h-100">
+                <h2 class="h5">Étapes à valider</h2>
+                <p th:if="${#lists.isEmpty(aValider)}" class="text-secondary mb-0">Aucune étape en attente.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0" th:each="a : ${aValider}">
+                        <a th:href="@{/web/enseignant/stages/{id}(id=${a.stage.id})}" th:text="${a.etape.titre}">Étape</a>
+                        <div class="small text-secondary" th:text="|${a.stage.etudiant.libelle}, ${a.stage.sujet}|">Étudiant, stage</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card card-body h-100">
+                <h2 class="h5">Prochaines réunions</h2>
+                <p th:if="${#lists.isEmpty(reunions)}" class="text-secondary mb-0">Aucune réunion prévue.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0" th:each="r : ${reunions}">
+                        <a th:href="@{/web/enseignant/stages/{id}(id=${r.stageId})}" th:text="${r.objet}">Réunion</a>
+                        <div class="small text-secondary"
+                             th:text="|${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}, ${r.etudiant.libelle}|">Date, étudiant</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

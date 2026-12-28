@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Pagination d'une liste : page est un objet Page de Spring Data, lienPage vient de DonneesCommunes -->
+<nav th:fragment="pagination(page)" th:if="${page.totalPages > 1}" aria-label="Pages de la liste">
+    <ul class="pagination">
+        <li class="page-item" th:classappend="${page.first} ? disabled">
+            <a class="page-link" th:href="${page.first} ? null : ${lienPage + (page.number - 1)}">Précédent</a></li>
+        <!-- Au plus 2 pages de chaque côté de la page actuelle -->
+        <li class="page-item" th:each="i : ${#numbers.sequence(page.number > 2 ? page.number - 2 : 0,
+                page.number + 3 > page.totalPages ? page.totalPages - 1 : page.number + 2, 1)}"
+            th:classappend="${i == page.number} ? active">
+            <a class="page-link" th:href="${lienPage + i}" th:text="${i + 1}">1</a></li>
+        <li class="page-item" th:classappend="${page.last} ? disabled">
+            <a class="page-link" th:href="${page.last} ? null : ${lienPage + (page.number + 1)}">Suivant</a></li>
+    </ul>
+</nav>
+
+<!-- Couleur d'un statut de stage -->
+<span th:fragment="statutStage(statut)" class="badge" th:text="#{|StatutStage.${statut}|}"
+      th:classappend="${ {'EN_ATTENTE': 'text-bg-warning', 'EN_COURS': 'text-bg-primary',
+                          'TERMINE': 'text-bg-success', 'ANNULE': 'text-bg-secondary'}[statut.name()] }">Statut</span>
+
+<!-- Couleur d'un statut d'étape -->
+<span th:fragment="statutEtape(statut)" class="badge" th:text="#{|StatutEtape.${statut}|}"
+      th:classappend="${ {'A_FAIRE': 'text-bg-secondary', 'EN_COURS': 'text-bg-primary', 'EN_ATTENTE': 'text-bg-warning',
+                          'VALIDEE': 'text-bg-success', 'A_CORRIGER': 'text-bg-danger'}[statut.name()] }">Statut</span>
+
+<!-- Couleur d'un statut de réunion -->
+<span th:fragment="statutReunion(statut)" class="badge" th:text="#{|StatutReunion.${statut}|}"
+      th:classappend="${ {'PLANIFIEE': 'text-bg-primary', 'REALISEE': 'text-bg-success',
+                          'ANNULEE': 'text-bg-secondary'}[statut.name()] }">Statut</span>
+
+<!-- Erreurs générales d'un formulaire, par exemple un email déjà utilisé -->
+<div th:fragment="erreursGenerales" th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
+    <div th:each="e : ${#fields.globalErrors()}" th:text="${e}">Erreur</div>
+</div>
+</body>
+</html>

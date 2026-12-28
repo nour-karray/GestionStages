@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title>Mes étudiants</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1" layout:fragment="contenu">
+    <h1 class="h3 mb-3">Mes étudiants</h1>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white">
+            <thead>
+            <tr><th scope="col">Nom</th><th scope="col">Matricule</th><th scope="col">Spécialité</th><th scope="col">Niveau</th>
+                <th scope="col">Email</th><th scope="col">Téléphone</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${page.content}">
+                <td th:text="|${e.prenom} ${e.nom}|">Nom</td>
+                <td th:text="${e.matricule}">Matricule</td>
+                <td th:text="${e.specialite}">Spécialité</td>
+                <td th:text="${e.niveau}">Niveau</td>
+                <td><a th:href="|mailto:${e.email}|" th:text="${e.email}">Email</a></td>
+                <td th:text="${e.telephone}">Téléphone</td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="6" class="text-secondary">Aucun étudiant ne vous est affecté.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{web/fragments :: pagination(${page})}"></nav>
+</main>
+</body>
+</html>
